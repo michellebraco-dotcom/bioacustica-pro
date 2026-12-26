@@ -1,0 +1,40 @@
+CONFRONTO AUTOMATICO DI NOMI FUNZIONI - NON EQUIVALE A PROVA DI RIMOZIONE
+Origine: laboratorio_bioacustica.py (prototipo iniziale)
+Destinazione: laboratorio_bioacustica_pro.py (5.1)
+Funzioni originarie non presenti con lo stesso nome nel file principale (possono essere state spostate, rinominate o sostituite):
+_advanced_frame
+_advanced_selftest
+_advanced_track
+analyze
+analyze_segmented_events
+automatic_harmonic_tracking
+band_edges
+band_powers
+choose_recording
+choose_session_action
+compare
+db10
+decimal_input
+display_db
+explorer
+export_full_csv
+frame_report
+harmonic_probe
+integer_input
+integrated_fundamental_analysis
+interval_report
+load_session
+nearest_time
+new_interactive_session
+overview
+read_audio_metadata
+safe_name
+save_main
+session_menu
+sha256_file
+sonify_multiband
+sonify_snapshot
+top_peaks
+
+Recupero verificato: esplorazione matrice PSD con t/n/p/b/v/g/m/a/h/q; annotazioni in CSV; PSD digitale.
+Non ancora garantita parità di tutte le funzioni iniziali.

@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+*.wav
+*.mp3
+*.sqlite3
+*.parquet
+Dataset_*/
+Risultati/
+Registrazioni/
+.env
+*.key
+*.pem

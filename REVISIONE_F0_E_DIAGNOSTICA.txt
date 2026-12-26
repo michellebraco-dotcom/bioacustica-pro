@@ -1,0 +1,9 @@
+Revisione sperimentale 5.5, 2 novembre 2026.
+Correzioni implementate e testate localmente:
+- Il consenso F0 richiede almeno uno stimatore YIN o cepstrale: HPS + picchi spettrali da soli non bastano.
+- Il tracciamento F0 include la finestra terminale, senza perdere l'ultima parte dell'audio.
+- Il rapporto distingue assenza di eventi isolati e finestre ML esplorative quando il manifest registra zero eventi iniziali.
+- Il rapporto segnala quando eventi ML + esclusioni non riconciliano il totale in ingresso.
+- Rimangono le correzioni precedenti alla tracciabilità delle esclusioni brevi.
+Test eseguiti: compilazione, test_tracciabilita_55.py, test_creste_accessibili_55.py, test_rapporto_4_3.py e test sintetico di consenso F0 150 Hz.
+LIMITI: nessuna nuova rete neurale e nessun addestramento supervisionato della F0; il pitch tracking è stima del segnale, non classificazione di specie. Nessuna verifica con i cinque audio originali su Mac; non sostituire la 5.3.3. La causa di ogni differenza tra impulsi globali e impulsi associati agli eventi richiede ulteriori verifiche sui dati reali.

@@ -1,0 +1,5 @@
+NOVITA 5.5 - STRUMENTI SPERIMENTALI
+Menu 6 > Separazione sperimentale e assistente metodologico 5.5.
+1) Decomposizione NMF di WAV fino a 120 secondi in 2-4 componenti spettrali. Le componenti NON corrispondono necessariamente a singoli animali o sorgenti: la separazione di vocalizzi sovrapposti non e' validata scientificamente. L'originale non viene modificato; le uscite esistenti non sono sovrascritte.
+2) Assistente metodologico locale con regole esplicite per specie, separazione, statistiche e qualita'. NON e' un assistente conversazionale basato su IA e non puo' interpretare autonomamente tutti i risultati.
+Sono stati aggiunti test specifici, ma serve collaudo completo sul Mac prima di sostituire la 5.3.3.

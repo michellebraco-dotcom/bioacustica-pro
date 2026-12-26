@@ -1,0 +1,17 @@
+BIOACUSTICA PRO 4.2 - REVISIONE DI STABILITA
+
+Basata su Bioacustica Pro 4.1.1 corretta.
+- Installazione con staging e ripristino dei file modificati in caso di errore.
+- Backup deduplicati per impronta SHA-256, non ad ogni reinstallazione.
+- Nuovo test di portabilita e recupero audio verificato con SHA-256.
+- Nessuna modifica agli algoritmi scientifici della 4.1.1.
+- Nessuna modifica automatica ai progetti iCloud.
+
+LIMITI
+- Test automatici effettuati in ambiente Linux; test VoiceOver e Windows reali ancora da svolgere.
+- Le prove sintetiche non dimostrano accuratezza biologica sul campo.
+- Il rilevamento di un file non e la sincronizzazione fra dispositivi.
+
+INSTALLAZIONE
+Estrarre lo ZIP e avviare installa_sicuro.py con il Python dell'ambiente bioacustica.
+L'installatore esegue sei batterie di test prima di aggiornare il programma.

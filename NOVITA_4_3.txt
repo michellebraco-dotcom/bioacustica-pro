@@ -1,0 +1,8 @@
+BIOACUSTICA PRO 4.3 - RAPPORTO UNIFICATO
+Nuovo rapporto_scientifico_unificato_accessibile.txt in ogni nuova analisi completa.
+Riunisce analisi acustica, analisi avanzate, ML, sequenze, conteggi e limiti scientifici.
+Distingue numero di eventi inviati al ML e numero di righe di caratteristiche; NON inventa motivi di esclusione.
+Il rapporto viene scritto atomicamente; errori nel rapporto non cancellano l'analisi.
+L'installatore comprende il nuovo modulo e un test dedicato.
+Non sono stati modificati gli algoritmi scientifici di estrazione o classificazione.
+ATTENZIONE: test su Windows/VoiceOver e interruzione improvvisa dell'alimentazione NON ancora eseguiti.

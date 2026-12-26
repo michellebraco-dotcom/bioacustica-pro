@@ -1,0 +1,60 @@
+COLLAUDO BIOACUSTICA PRO 5.6.10 - 20 dicembre 2026
+Ambiente: Linux x86_64, Python 3.12.16; test isolati in HOME temporanee.
+43 script: 43 codici di uscita zero, 0 errori o timeout.
+Il test installatore con manifest definitivo ha superato la verifica; il primo errore intermedio era dovuto al manifest ancora della 5.6.9 ed è stato corretto.
+Riscontri supplementari:
+- Aggiornamento reale dei file ZIP 5.6.0 e 5.6.9 alla 5.6.10 in cartelle simulate: backup verificati byte per byte, 5 cartelle dati con sentinelle inalterate, menu avviato.
+- Guasto simulato durante installazione dalla 5.6.9: ripristino completo del precedente Programma, assenza del registro di aggiornamento in corso.
+- Installazione lock in venv pulito con --require-hashes e wheel locali: riuscita; pip check senza conflitti. Lock limitato a Linux x86_64 Python 3.12.
+- pip-audit 2.10.1 sulle 11 dipendenze fissate: nessuna vulnerabilità nota segnalata nelle basi consultate; non una certificazione e non copre le dipendenze opzionali.
+- Gate operativo: test sintetico 36 eventi noti / 12 gruppi estranei a fit e calibrazione; 33 accettati correttamente, 3 rifiutati, 0 errori tra gli accettati. Copertura 91,67%. Tre classi artificiali escluse separatamente: rifiuto 100% in quei test.
+- Somiglianze: segnali a 24 e 12 kHz stereo con rumore; confronto su più sessioni identico a quello unico. Stress sintetico 900 firme e 202500 corrispondenze, oltre i limiti precedenti.
+- CSV interrotto e ripreso, byte non confermati troncati, file finale identico all’analisi continua; no sovrascrittura.
+- Parquet: lettura batch e conteggio nulli su file artificiale, non Watkins.
+- Kit compilatore: sintassi e selezione del Python reale provati con simulazioni. Nessun .app/.exe nativo prodotto qui.
+- Restano da validare VoiceOver/NVDA, compilazione ed esecuzione Mac/Windows, dataset biologici reali e prestazioni su archivi reali grandi.
+
+ELENCO TEST (codice 0 = OK):
+OK: test_45.py (0.47 s)
+OK: test_46.py (1.92 s)
+OK: test_47.py (3.33 s)
+OK: test_48.py (1.95 s)
+OK: test_49.py (4.92 s)
+OK: test_50.py (2.71 s)
+OK: test_51.py (0.44 s)
+OK: test_52.py (0.13 s)
+OK: test_53.py (0.25 s)
+OK: test_532_menu.py (1.58 s)
+OK: test_533_menu.py (0.16 s)
+OK: test_55.py (1.86 s)
+OK: test_aggiornamenti_558.py (1.83 s)
+OK: test_compilatore_5610.py (0.15 s)
+OK: test_confronto_multiplo.py (0.50 s)
+OK: test_consolidamento_568.py (0.29 s)
+OK: test_controlli_55.py (1.77 s)
+OK: test_controllo_audio_561.py (0.45 s)
+OK: test_correzioni_551.py (2.02 s)
+OK: test_creste_accessibili_55.py (0.11 s)
+OK: test_cumulativo_5610.py (8.28 s)
+OK: test_cumulativo_569.py (5.68 s)
+OK: test_dataset_554.py (5.60 s)
+OK: test_dataset_555.py (2.72 s)
+OK: test_f0_benchmark_552.py (10.22 s)
+OK: test_installazione_prova_55.py (0.48 s)
+OK: test_menu_53_1.py (2.73 s)
+OK: test_migrazione_556.py (1.36 s)
+OK: test_ml_completo.py (5.24 s)
+OK: test_open_set_567.py (4.89 s)
+OK: test_ottimizzazione.py (3.48 s)
+OK: test_percorsi_5551.py (0.31 s)
+OK: test_portabilita_4_2.py (1.83 s)
+OK: test_portabilita_aggiornamenti_559.py (2.97 s)
+OK: test_rapporto_4_3.py (0.05 s)
+OK: test_rapporto_integrale_55.py (0.05 s)
+OK: test_rigore_552.py (2.42 s)
+OK: test_scienza_55.py (1.20 s)
+OK: test_segmentazione_553.py (2.56 s)
+OK: test_somiglianze_scala_5610.py (2.82 s)
+OK: test_stabilita_563.py (0.21 s)
+OK: test_tracciabilita_55.py (2.44 s)
+OK: test_vocalizzi_54.py (1.35 s)

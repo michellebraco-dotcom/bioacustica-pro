@@ -1,0 +1,24 @@
+BIOACUSTICA PRO 5.4.0 - MODULO SPERIMENTALE
+
+Questa e' una COPIA di sviluppo della 5.3.3, non un aggiornamento automatico.
+Non sostituire la versione stabile prima di verificare le regressioni sul tuo Mac.
+
+NOVITA': nuovo sottomenu nella sezione 5 Machine Learning e Validazione:
+- Rileva eventi acustici candidati (non necessariamente vocalizzi)
+- Confronta gli eventi con una o piu' registrazioni di riferimento
+- Valuta gli eventi contro un CSV di annotazioni temporali
+- Esporta un rapporto JSON senza sovrascrivere file precedenti
+
+LIMITI: indice di somiglianza descrittivo NON calibrato, non e' probabilita' di specie.
+Il rilevatore basato su energia puo' perdere vocalizzi deboli o confondere rumore.
+Il confronto e' descrittivo, non un classificatore di specie addestrato.
+La validazione con annotazioni richiede dati umani indipendenti.
+
+PROVA SENZA INSTALLAZIONE: estrai lo ZIP in una cartella separata e avvia
+python laboratorio_bioacustica_pro.py
+Poi seleziona 5 e la voce 'Rileva, confronta e valida vocalizzi reali'.
+Per il test del nuovo modulo: python test_vocalizzi_54.py
+
+Il pacchetto conserva i vecchi test. NON cancellarli: sono utili per regressioni.
+L'archiviazione del collaudo finale sul Mac va fatta separatamente e solo dopo
+averne verificato l'esatta posizione. Nessun file del tuo Mac e' stato spostato.

@@ -1,0 +1,56 @@
+BIOACUSTICA PRO 5.5.5.1 — CORREZIONI PERCORSI E DIAGNOSTICA
+
+La versione 5.5.5 non fissava le cartelle dei dataset: se lanciata dal Terminale
+in posizioni diverse, poteva creare archivi separati accanto al codice. Anche lo
+scaricatore di campioni usava come posizione predefinita la cartella programma.
+
+PERCORSI PREDEFINITI (macOS / Linux):
+ - PROGRAMMA DI PROVA: ~/Documents/Bioacustica/Versioni/Bioacustica_5_5_5_1_Prova
+ - DATASET WHOI: ~/Documents/Bioacustica/Dataset_Scientifici/Dataset_Watkins_555
+ - WAV SCIENTIFICI: <DATASET WHOI>/audio
+ - STATO DOWNLOAD: <DATASET WHOI>/stato_dataset.json
+ - CATALOGO PROVENIENZA: <DATASET WHOI>/catalogo_provenienza.csv
+ - INDICI: ~/Documents/Bioacustica/Dataset_Scientifici/Indici/Indice_Watkins_555
+ - MODELLO ESPLORATIVO: ~/Documents/Bioacustica/Dataset_Scientifici/Modelli/Modello_Watkins_555
+ - CAMPIONI SCIENTIFICI NOAA/ZENODO: ~/Documents/Bioacustica/Registrazioni/Registrazioni_test
+ - PROGETTI ED ELABORAZIONI: la radice configurata dal programma principale (anche iCloud opzionale).
+
+Su Windows ~ equivale alla cartella HOME dell'utente: usare il percorso mostrato
+dal programma, perche' Documenti puo' essere reindirizzato da Windows/OneDrive.
+
+PERCORSI PERSONALIZZATI: 
+ - Per dataset e modelli indicare un percorso assoluto nei comandi, oppure impostare
+   BIOACUSTICA_DATASET_ROOT alla cartella che deve contenerli.
+ - Per i campioni NOAA/Zenodo indicare --dest con percorso assoluto, oppure usare
+   BIOACUSTICA_AUDIO_ROOT (cartella contenitore). BIOACUSTICA_HOME sposta i
+   campioni sotto <BIOACUSTICA_HOME>/Registrazioni se impostato.
+ - I grandi dataset NON sono sincronizzati automaticamente con iCloud, che e'
+   inadatto a molti file di grandi dimensioni senza una scelta esplicita.
+
+INSTALLAZIONE:
+ python3 prepara_versione_55_sicura.py
+
+DOWNLOAD (eseguito SOLTANTO su comando esplicito):
+ python3 dataset_scientifico_555.py scarica --per-specie 150 --max-totale 3000 --lotto 100 --max-mb 2048
+
+RIPRESA: ripetere identico comando, indipendentemente dalla cartella del Terminale.
+I file non vengono sovrascritti; il catalogo e' controllato per SHA-256 prima
+che nuovi download possano aggiungersi. Controllare le posizioni stampate nel JSON.
+
+MONITORAGGIO:
+ python3 dataset_scientifico_555.py stato Dataset_Watkins_555
+ python3 dataset_scientifico_555.py verifica Dataset_Watkins_555
+
+LIMITI: nessuna prova end-to-end su Mac/Windows, VoiceOver o con il download online
+realmente riuscito. La rete puo' trasferire blocchi Parquet da centinaia di MB o
+piu'. Il parametro --max-mb limita soltanto i WAV archiviati, non traffico e cache.
+Se il dataset era gia' stato scaricato in una cartella diversa, usare --dest
+con IL PERCORSO ASSOLUTO di quella cartella; i file non vengono spostati da soli.
+
+La validazione biologica delle specie richiede annotazioni indipendenti.
+
+DIAGNOSI DELLA TUA INSTALLAZIONE (nessun download):
+ python3 diagnosi_archivi_5551.py
+Report nella cartella Dataset_Scientifici/Diagnostica, in TXT accessibile e JSON.
+Per controllare anche la raggiungibilita del sito, senza scaricare audio:
+ python3 diagnosi_archivi_5551.py --rete

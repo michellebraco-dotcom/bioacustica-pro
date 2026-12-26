@@ -1,0 +1,13 @@
+BIOACUSTICA PRO 5.3 - VERSIONE DI COLLAUDO
+
+Nel menu 3, un unico confronto degli eventi di due o piu registrazioni.
+1. Cerca file audio nelle cartelle note, Download locali e Download iCloud.
+2. Seleziona almeno due registrazioni con numeri separati da virgola.
+3. Analizza le registrazioni selezionate e confronta gli eventi con il modulo multi-progetto esistente.
+4. In alternativa confronta analisi gia completate.
+
+Rimosse dal menu confronto le due modalita ridondanti per due e per due o piu analisi. Restano nel codice i moduli storici per compatibilita.
+Il confronto DTW delle creste e il confronto di dataset ML restano accessibili tramite le interfacce storiche/CLI, ma non sono nel nuovo sottomenu semplificato.
+Non sovrascrive file audio originali. I risultati vengono creati in nuove cartelle.
+Ricerca limitata a 12000 file e profondita 9 per evitare scansioni senza fine.
+ATTENZIONE: versione di collaudo; non installare sopra la 5.2 prima di testare sul Mac.

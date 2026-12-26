@@ -1,0 +1,44 @@
+BIOACUSTICA PRO 5.5.6 – MIGRAZIONE ICLOUD E RILEVAMENTO PROGETTI
+
+INSTALLAZIONE
+Esegui: python3 prepara_versione_55_sicura.py
+Il programma di prova viene copiato in ~/Documents/Bioacustica/Versioni/Bioacustica_5_5_6_Prova.
+Non installa un'app nella cartella Applicazioni e non modifica la versione stabile.
+
+NOVITÀ
+- Nel menu RISULTATI E PROGETTI: Copia progetti da iCloud a Documenti – verifica SHA-256.
+- Riconoscimento delle cartelle iCloud "bio acustica", "Bioacustica" e "Bio Acustica".
+- Migrazione prima in anteprima, poi soltanto dopo conferma esplicita COPIA.
+- Destinazione: ~/Documents/Bioacustica/Archivio_iCloud/bio acustica (o nome reale origine).
+- Conserva intatta la struttura relativa di tutti i file e gli originali su iCloud.
+- Copia file per file, verifica SHA-256, riprende senza duplicare quelli identici.
+- Non sovrascrive file in conflitto e non segue collegamenti simbolici.
+- Attiva la cartella locale solo dopo una copia completamente verificata.
+- Rilevamento storico ampliato: rapporti unificati, confronti e documenti Word.
+- Non ricontare lo stesso progetto sia nella copia che su iCloud dopo la migrazione.
+- Dataset scientifici grandi, indici e modelli rimangono fuori dall'archivio dei progetti.
+
+MODALITÀ DA TERMINALE
+Anteprima senza alcuna modifica:
+  python3 laboratorio_bioacustica_pro.py --migra-icloud
+
+Copia e verifica, senza cancellazioni:
+  python3 laboratorio_bioacustica_pro.py --copia-icloud
+
+Se la tua cartella ha un nome/percorso diverso:
+  python3 laboratorio_bioacustica_pro.py --migra-icloud --origine-icloud "/percorso/preciso"
+
+Comandi alternativi solo per copia senza attivare la nuova preferenza:
+  python3 migra_progetti_556.py --origine "/percorso/preciso" --copia
+
+VERIFICHE E SICUREZZA
+Controllare ~/Documents/Bioacustica/Migrazione/rapporto_migrazione_*.txt.
+Se ci sono conflitti, file non disponibili in iCloud o link simbolici,
+la migrazione NON viene considerata completa e la cartella attiva non cambia.
+NON cancellare i dati su iCloud al termine delle prove: fai prima un backup indipendente.
+Se su macOS è attiva la sincronizzazione di Scrivania e Documenti, anche
+~/Documents/Bioacustica potrebbe essere sincronizzata con iCloud. La procedura
+non disattiva la sincronizzazione del sistema.
+
+NOTA: i test eseguiti qui usano cartelle fittizie; i file reali presenti sul tuo
+Mac non sono stati spostati da ChatGPT. Questa versione resta sperimentale.

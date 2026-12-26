@@ -1,0 +1,18 @@
+BIOACUSTICA PRO 5.5.2 - MIGLIORAMENTI SCIENTIFICI E REGRESSIONI
+
+1. Report di saturazione per singolo evento (% e livelli digitali dBFS) in eventi.csv e eventi_dettaglio.json.
+2. Gli eventi con >= 1% di campioni prossimi al fondo scala non entrano nella classifica del confronto.
+3. I cluster esplorativi non sono piu costruiti tra eventi a frequenze di campionamento differenti o sconosciute.
+   Le etichette sono locali al campionamento e si creano solo quando due registrazioni dello stesso gruppo sono disponibili.
+4. La stima F0 globale delle registrazioni con >= 10% clipping rimane nei dati grezzi per audit,
+   ma quella mostrata nel rapporto e marcata non interpretabile per saturazione.
+5. Coordinate temporali dei singoli eventi espresse a partire dai campioni audio effettivamente estratti.
+6. Test ampliati per confronti, casi limite, per evento, sintesi segnale e analisi originali.
+
+Nessuna identificazione biologica automatica certificata. I file sorgente non vengono cambiati.
+La coincidenza del campionamento non garantisce comparabilita scientifica.
+7. Nuovo controllo di altopiani ad ampiezza elevata, che intercetta una parte dei clipping pregressi dopo riduzione del volume.
+   Indicatori euristici: possono esserci falsi allarmi; l'audio originale e' insostituibile.
+8. Una F0 globale richiede ora almeno il 15% delle finestre con stima concordante, e almeno tre finestre.
+   Evita che 4 finestre su 70 facciano apparire una candidata globale nel pesce damigella ricampionato.
+   La soglia e' euristica, non un valore universalmente validato.

@@ -1,0 +1,58 @@
+NOTA VERSIONE 5.5.5.1: leggi LEGGIMI_5_5_5_1.txt per i NUOVI percorsi predefiniti.
+I comandi qui sotto restano validi ma ora i percorsi relativi sono sotto la cartella dati.
+
+BIOACUSTICA PRO 5.5.5 — DATASET SCIENTIFICI GRANDI, ACCESSIBILE
+
+CHE COSA E CAMBIATO
+- Modalita scaricamento a lotti: il programma acquisisce al massimo 100 nuovi WAV per avvio.
+- Riproponendo il medesimo comando, continua dal punto registrato nel file stato_dataset.json.
+- Non riscrive gli audio gia presenti: verifiche SHA-256 e deduplicazione per ID.
+- WAV conservati in formato originale senza ricampionamento o riduzione della profondita.
+- Gruppi data/luogo e prefisso record usati per CV prudente. Prefisso record INFERITO: NON equivale a sessione indipendente verificata.
+- Menu testuale: opzioni accessibili con VoiceOver e NVDA.
+- Tutte le misure di qualita biologica rimangono esplorative in assenza di annotazioni indipendenti.
+
+INSTALLAZIONE (MAC)
+Estrai lo ZIP in Download; Terminale, cartella estratta:
+  python3 prepara_versione_55_sicura.py
+La copia di prova va in ~/Documents/Bioacustica/Versioni/Bioacustica_5_5_5_Prova
+Non sostituisce la versione stabile.
+
+PER IL DOWNLOAD SERVONO LE DIPENDENZE OPZIONALI
+  python3 -m pip install -r requirements_dataset_555.txt
+In alternativa usa un ambiente virtuale Python. Su alcuni Mac potrebbe servire installare Python aggiornato.
+
+DOWNLOAD DI PROVA (POCHI AUDIO; LA RETE PUO TRASFERIRE BLOCCHI GRANDI)
+  python3 dataset_scientifico_555.py scarica --dest Dataset_Watkins_555 --per-specie 150 --max-totale 3000 --lotto 100 --max-mb 2048
+
+ESEGUI LO STESSO COMANDO PER SCARICARE IL LOTTO SUCCESSIVO
+Non cancellare stato_dataset.json o catalogo_provenienza.csv. Per cambiare selezione specie e massimo totale, crea una nuova cartella.
+
+STATO E VERIFICA
+  python3 dataset_scientifico_555.py stato Dataset_Watkins_555
+  python3 dataset_scientifico_555.py verifica Dataset_Watkins_555
+
+INDICIZZAZIONE E ADDESTRAMENTO ESPLORATIVO
+  python3 dataset_scientifico_555.py indicizza Dataset_Watkins_555 --out Indice_Watkins_555
+  python3 dataset_scientifico_555.py addestra Indice_Watkins_555 --out Modello_Watkins_555
+Gli audio devono contenere almeno due classi con tre gruppi ciascuna. Il modello NON viene automaticamente attivato per il riconoscimento delle specie.
+
+PER PROGETTI MOLTO GRANDI
+L'archivio remoto WHOI su Hugging Face contiene 15.248 clip di 54 specie e circa 10,6 GB di dati.
+Un limite di 3.000 e solo un obiettivo, non un numero garantito di registrazioni scaricabili.
+Il trasferimento a blocchi Parquet puo consumare piu dati del volume dei WAV salvati; la quota --max-mb limita i WAV sul disco, NON i byte scaricati via rete.
+Il download online non e stato verificato nell'ambiente di test offline.
+
+ATTRIBUZIONE E LICENZA
+Watkins Marine Mammal Sound Database, Woods Hole Oceanographic Institution.
+Uso personale/accademico non commerciale, attribuzione obbligatoria.
+Non condividere gli audio in uno ZIP pubblico senza autorizzazione. Il programma ZIP di codice non include nuovi WAV remoti.
+Raccolta su Hugging Face curata dalla comunita, NON pubblicazione ufficiale WHOI.
+Fonti:
+https://www.whoi.edu/press-room/news-release/historic-marine-mammal-sound-archive-now-available-online/
+https://huggingface.co/datasets/ivangtorre/watkins-marine-mammal-full-cuts
+https://huggingface.co/datasets/monster-monash/WhaleSounds
+https://doi.org/10.5683/SP2/TACOUX
+
+AVVERTENZE SCIENTIFICHE
+Il classificatore calcola punteggi di CV raggruppata; non fornisce sensibilita specifica accertata su registrazioni fuori archivio. Etichette archivistiche e note di registrazioni non provano assenza di altre sorgenti. I cinque WAV dell'utente NON sono utilizzati come verita di riferimento.

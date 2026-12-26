@@ -1,0 +1,8 @@
+BIOACUSTICA PRO 5.5 - REVISIONE DIAGNOSTICA
+Correzioni implementate: tracciabilita esclusioni ML, F0 con verifiche incrociate, descrizioni creste, rapporto integrale, riconciliazione click globali/per-evento, ritmi non etichettati e avvisi saturazione/fallback.
+La riconciliazione click usa gli stessi click globali e gli stessi intervalli di eventi, senza un secondo rilevatore. I click fuori dagli eventi non sono automaticamente errori.
+I ritmi sono descrittivi e non dimostrano comunicazione.
+La F0 non e stata addestrata con annotazioni indipendenti; non e un modello ML di riconoscimento F0.
+Non e stata dimostrata la separazione automatica di specie, rumore navale o segnali sovrapposti. Non sono stati validati i cinque WAV originali in questo ambiente. I confronti interspecie restano esplorativi.
+Test eseguiti in container: compileall, test_ml_completo, test_rapporto_integrale_55, test_tracciabilita_55, test_creste_accessibili_55, test_scienza_55, test_55: superati.
+NON sostituire la versione stabile 5.3.3 prima del collaudo sul Mac e sui cinque WAV originali.

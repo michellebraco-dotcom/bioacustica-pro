@@ -1,0 +1,5 @@
+BIOACUSTICA PRO 4.9 - AMPLIAMENTO RICERCA
+Menu principale riorganizzato in sei sezioni, con sottomenu per le funzioni preesistenti.
+Nuovo modulo ricerca_integrata.py: SQLite con hash SHA-256, ricerca, annotazioni umane e CSV; monitoraggio a blocchi e bande; SPL/SEL con fattore di calibrazione esplicito; TDOA a due idrofoni; classificazione con report e matrice di confusione; acquisizione microfono opzionale (sounddevice).
+LIMITI IMPORTANTI: non include una LTSA grafica completa, terzi d'ottava, calibrazione per frequenza, posizionamento 2D/3D da array multi-idrofono, acquisizione continua non supervisionata, sincronizzazione collaborativa remota, versionamento/revisione delle annotazioni o curve precision-recall basate su probabilita. Il microfono richiede hardware/permessi e sounddevice. I test sono sintetici, non validazione scientifica sul campo.
+Non sovrascrive file audio e non sposta progetti cloud.

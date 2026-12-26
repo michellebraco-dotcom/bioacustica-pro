@@ -1,0 +1,16 @@
+BIOACUSTICA PRO 5.5.7 - GESTIONE AUTOMATICA DELLA STRUTTURA
+
+Questa è una versione di manutenzione. Gli algoritmi bioacustici non cambiano.
+Il Programma contiene solo moduli e risorse indispensabili.
+Archivio/Test_Versioni/5.5.7 contiene i test e l'audio dimostrativo.
+Archivio/Documentazione_Versioni/5.5.7 contiene i documenti di riferimento.
+Le versioni precedenti sono conservate in Versioni/Backup_Programma_...
+La cartella Archivio_iCloud, Registrazioni, Risultati, Dataset_Scientifici non è modificata.
+L'installazione verifica SHA-256 del pacchetto, del codice esistente e delle copie.
+Non vengono mai riscritti i checksum di un file alterato per nasconderlo.
+Dopo questa prima installazione, per aggiornare con un pacchetto nuovo in Downloads:
+  python3 ~/Documents/Bioacustica/Strumenti/aggiorna_bioacustica.py --installa
+Per il controllo senza modifiche:
+  python3 ~/Documents/Bioacustica/Strumenti/aggiorna_bioacustica.py --controlla
+L'aggiornamento si avvia su tua richiesta, non sorveglia in background il Mac.
+Non modifica o elimina i dati iCloud.

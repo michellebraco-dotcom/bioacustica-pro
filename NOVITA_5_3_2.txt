@@ -1,0 +1,1 @@
+5.3.2 - Revisione interfaccia: sei sezioni, nessuna ristampa menu storico, sottomenu persistenti con 0 per tornare indietro, confronto unificato diretto. Versione di collaudo: non sovrascrive 5.2.

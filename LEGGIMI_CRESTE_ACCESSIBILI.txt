@@ -1,0 +1,1 @@
+Aggiornamento sperimentale 5.5: descrizione automatica delle creste nel rapporto unificato. Nessuna modifica alla 5.3.3. Eseguire il collaudo prima di adottarlo. Non interpreta automaticamente le armoniche.

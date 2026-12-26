@@ -1,0 +1,1 @@
+Revisione 5.4: eliminato il secondo algoritmo di abbinamento temporale IoU. La validazione usa match_annotated_events della 5.3.3. Corretto F1=0 in caso di assenza di corrispondenze. Il confronto per evento rimane separato dal confronto ML tra registrazioni: metodi e scopi diversi. Versione sperimentale: non installare sulla 5.3.3 senza collaudo completo.

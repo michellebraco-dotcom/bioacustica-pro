@@ -1,0 +1,9 @@
+# Versioni osservate, non lock multipiattaforma completo
+numpy==2.3.5
+scipy==1.17.0
+soundfile==0.13.1
+scikit-learn==1.8.0
+joblib==1.5.3
+threadpoolctl==3.6.0
+cffi==2.0.0
+pycparser==3.0

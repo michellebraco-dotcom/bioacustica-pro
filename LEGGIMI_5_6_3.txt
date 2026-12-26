@@ -1,0 +1,7 @@
+BIOACUSTICA PRO 5.6.3 — COLLAUDO, NON VERSIONE STABILE
+Pacchetto ricostruito senza cache Python. Il manifesto SHA-256 verifica integrità, non autenticità.
+Non installare sopra la versione attiva prima del collaudo sul dispositivo.
+Anteprima: python3 gestore_aggiornamenti_557.py --zip /percorso/pacchetto.zip
+La nuova anteprima non scrive rapporti. Le copie storiche sono conservate anche se un aggiornamento fallisce.
+Menu 6: controlli audio, gruppi ML e Parquet. Scansione audio integrale a blocchi; correlazione globale, non locale. Rapporti testuali. Nessuna identificazione biologica implicita.
+Restano da verificare: compilazione Mac/Windows, interruzione elettrica durante aggiornamento, firma digitale, dipendenze, RAM di picco, dataset WHOI reali, validazione indipendente ML, VoiceOver/NVDA e spettrogrammi.

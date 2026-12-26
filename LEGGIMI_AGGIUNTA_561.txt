@@ -1,0 +1,27 @@
+BIOACUSTICA PRO - AGGIUNTA SPERIMENTALE 5.6.1
+
+Questa è una copia di collaudo della 5.6.0 fornita dall'utente, con due nuovi file Python.
+NON è un aggiornamento completo delle funzionalità richieste e NON è stata installata sul Mac.
+
+NUOVO: controllo_audio_561.py
+- Analisi WAV multicanale senza media distruttiva dei canali.
+- Gestione corretta di frequenze di campionamento inferiori a 32 kHz, con banda disponibile fino a Nyquist.
+- Rilevazione descrittiva di picchi, RMS, possibili clipping, silenzio e correlazione fra canali.
+- Lettura a blocchi limitata a una durata configurabile e rapporto JSON leggibile.
+- Non modifica il WAV e non tenta identificazione di specie.
+
+PROVA MANUALE (dalla cartella contenente i file Python):
+python3 test_controllo_audio_561.py
+python3 controllo_audio_561.py /percorso/registrazione.wav
+
+ATTENZIONE: il nuovo modulo non è ancora integrato nei menu e non è incluso automaticamente nell'app compilata. Non eseguire gli installatori del vecchio pacchetto come se installassero questa aggiunta. Per un'integrazione sicura sono necessari test ulteriori su macOS e Windows.
+
+ANCORA DA REALIZZARE / VALIDARE:
+- segmentazione, training ML e split indipendenti, calibrazione delle probabilità
+- performance e benchmark su dataset Watkins/WHOI e Parquet reali
+- integrazione nei menu e nei rapporti unificati
+- backup e rollback aggiornati, firma/autenticità dei pacchetti
+- verifica effettiva della compilazione e dell'avvio app Mac/Windows
+- prove con VoiceOver e NVDA e test di regressione completi
+
+Nessun file originale del Mac è stato modificato.

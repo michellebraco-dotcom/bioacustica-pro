@@ -1,0 +1,6 @@
+Bioacustica Pro 5.0 - estensioni sperimentali, accessibili dal menu principale 6 -> Ricerca integrata -> 10.
+IMPLEMENTATO E TESTATO CON DATI SINTETICI: LTSA numerica CSV per bin FFT, direzione multicanale 2D/3D (campo lontano), confronto offline annotazioni tra ricercatori, livelli 1/3 ottava digitali, valutazione probabilita binaria, registrazione a segmenti (richiede sounddevice).
+SPERIMENTALE E NON VALIDATO SUL CAMPO: localizzazione con array di idrofoni; LTSA; calibrazione spettrale; monitoraggio continuo.
+NON IMPLEMENTATO: collaborazione remota in tempo reale; localizzazione assoluta 3D di sorgente con distanza, modelli ambientali complessi, servizio continuo resiliente a interruzioni.
+ATTENZIONE: la funzione localizzazione stima una direzione, non la posizione. La registrazione segmentata salva su disco e NON riprende automaticamente dopo un crash; il manifest consente verifica dei segmenti esistenti. Le bande 1/3 ottava sono sperimentali, non certificate IEC. I dati originali non vengono modificati.
+INSTALLAZIONE: provare prima su una cartella separata. Backup automatico dell'installatore; test prima della sostituzione.

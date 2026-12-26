@@ -1,0 +1,7 @@
+5.6.6 sperimentale. Firma invariata e facoltativa.
+Menu controlli: 12 candidati audio simili, 13 valutazione specie escluse.
+Il confronto audio è euristico, limitato a 4 kHz e al primo canale; non elimina dati.
+CSV specie escluse: specie, gruppo, colonne f_. Soglia illustrativa 0,6.
+Salvataggio: scegliere una cartella analisi esistente per rigenerare il rapporto unificato.
+Il gestore, quando avviato con --installa e registro pendente, tenta il recupero e termina senza installare. Non recupera in background. Conservare backup.
+Collaudi reali Watkins, Parquet, Mac, Windows, screen reader e audit rete ancora necessari.

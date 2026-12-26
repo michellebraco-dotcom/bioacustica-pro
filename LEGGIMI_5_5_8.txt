@@ -1,0 +1,25 @@
+BIOACUSTICA PRO 5.5.8 — AGGIORNAMENTI E MANUTENZIONE NEL MENU
+
+Nel menu principale compare la sezione 7: AGGIORNAMENTI E MANUTENZIONE.
+1. Cerca pacchetti ZIP gia scaricati in Downloads (nessuna ricerca online).
+2. Leggi una anteprima e installa un aggiornamento dopo conferma AGGIORNA.
+3. Verifica l’integrita di codice, librerie e percorsi; conserva un rapporto.
+4. Elenca i backup del programma precedente.
+5. Leggi le novita della versione installata.
+
+Il gestore INSTALLA ANCHE LE NUOVE FUNZIONI del pacchetto: i moduli Python del nuovo
+programma sostituiscono quelli precedenti, dopo un backup verificato. Test e
+materiali di documentazione vengono archiviati automaticamente, senza alterare
+Registrazioni, Risultati, Dataset_Scientifici e Archivio_iCloud.
+
+Non scarica aggiornamenti da Internet automaticamente; il nuovo ZIP va prima
+scaricato. La ricerca locale non garantisce che un pacchetto sia autentico:
+installa soltanto pacchetti Bioacustica provenienti da fonti fidate.
+
+Non modifica gli algoritmi scientifici della 5.5.7. Dopo un aggiornamento riuscito
+il programma viene chiuso e deve essere riavviato per caricare le nuove funzioni.
+
+Installazione del pacchetto 5.5.8 dal Mac con il gestore gia installato:
+python3 ~/Documents/Bioacustica/Strumenti/aggiorna_bioacustica.py --installa
+
+La nuova versione risiede come sempre in Documenti/Bioacustica/Programma.

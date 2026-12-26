@@ -1,0 +1,17 @@
+DIAGNOSI 5.5 - RISULTATI CINQUE REGISTRAZIONI
+1. balena: 4 eventi, nessuna classificazione biologica dimostrata.
+2. balenottera_azzurra: 1 evento, F0 globale non determinabile, 257 creste; non attribuire identita biologica alle creste.
+3. megattera_gamberetti: 10 eventi descritti, 5 eventi ML. Causa nel codice: filtro ML predefinito min_event_s=0.08, applicato senza registrare esclusioni. Corretta la tracciabilita, senza abbassare arbitrariamente la soglia.
+4. megattera_nave: nessun evento isolato, un intervallo esplorativo globale; clipping circa 44%, attenzione a interpretazioni biologiche.
+5. pesce_damigella: 72 eventi rilevati, 60 descritti, 32 righe ML. Il filtro ML a 0.08 s spiega una parte sostanziale del divario, da verificare con CSV individuale; 286 impulsi globali non sono 286 vocalizzazioni. Campionamento 5000 Hz, Nyquist 2500 Hz.
+CORREZIONI IMPLEMENTATE IN QUESTA REVISIONE:
+- Esclusioni ML tracciate singolarmente in caratteristiche_eventi.esclusioni.csv, con indice di ingresso, durata e motivo.
+- Conteggio esclusioni nel rapporto ML corretto; errori separati dalle esclusioni per filtro.
+- Cronologia completa dei segmenti inviati al ML, inclusi gli esclusi, in sequenza_tutti_eventi.csv.
+- Rapporto unificato con motivazioni di esclusione, avviso clipping da provenienza e differenza tra eventi rilevati ed esportati.
+- Descrizione accessibile delle creste gia integrata nella 5.5, senza duplicare il motore di estrazione.
+NON ANCORA RISOLTO/VALIDATO:
+- Riconciliazione quantitativa impulsi globali vs per evento, confronto con audio annotato, valutazione biologica e test Mac VoiceOver/Windows NVDA.
+- Il clustering ML usa solo le righe con caratteristiche; la cronologia completa conserva anche gli eventi esclusi, ma non attribuisce loro classi fittizie.
+- Il collaudo completo non e terminato nel tempo disponibile; test mirati superati.
+- Nessuna modifica all'installazione stabile 5.3.3.

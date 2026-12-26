@@ -1,0 +1,12 @@
+# Ambiente collaudato Python 3.12 Linux x86_64; non lock Mac/Windows
+numpy==2.3.5
+scipy==1.17.0
+soundfile==0.14.0
+scikit-learn==1.8.0
+PyWavelets==1.10.0
+pyarrow==26.0.1
+joblib==1.5.3
+threadpoolctl==3.6.0
+cffi==2.1.1
+pycparser==3.0
+typing-extensions==4.16.0

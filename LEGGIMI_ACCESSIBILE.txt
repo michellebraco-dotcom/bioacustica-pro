@@ -1,0 +1,128 @@
+AVVISO VERSIONE 5.5 (02/11/2026)
+Questo testo contiene anche istruzioni STORICHE della versione 4.1.
+Per la versione 5.5 NON usare installa_sicuro.py. Seguire esclusivamente
+LEGGIMI_INSTALLAZIONE_55.txt e prepara_versione_55_sicura.py.
+La versione 5.5 rimane sperimentale e non sostituisce automaticamente la stabile.
+
+BIOACUSTICA PRO 4.1 — OTTIMIZZAZIONE E AFFIDABILITÀ
+Versione sperimentale Mac, Windows e Linux. Non identifica specie o richiami biologici in modo certificato.
+
+INSTALLAZIONE
+Scompatta il file ZIP, poi esegui nello stesso Python in cui hai le librerie:
+  python installa_sicuro.py
+Per installare le librerie necessarie da Internet:
+  python installa_sicuro.py --install-ml-deps
+Su Mac con il vecchio ambiente virtuale:
+  "$HOME/bioacustica/.venv/bin/python" installa_sicuro.py --install-ml-deps
+L'installatore fa test prima della copia e crea backup delle versioni precedenti dei moduli.
+Non sposta registrazioni o progetti esistenti. Su Mac, se esiste Bioacustica in iCloud Drive,
+la cartella puo restare archivio dei dati; su Windows usare iCloud per Windows, OneDrive o
+una cartella locale. Il programma si installa in Documenti/Bioacustica/Programma.
+
+AVVIO MAC
+  "$HOME/bioacustica/.venv/bin/python" "$HOME/Documents/Bioacustica/Programma/laboratorio_bioacustica_pro.py"
+AVVIO WINDOWS (PowerShell; sostituisci la versione Python se necessario)
+  py -3 "$HOME/Documents/Bioacustica/Programma/laboratorio_bioacustica_pro.py"
+
+MENU
+Le vecchie funzioni scientifiche sono mantenute.
+La voce 10 apre STRUMENTI DI RICERCA: annotazioni, streaming e ripresa,
+template matching, treni di click, traiettorie tonali, statistica per registrazione,
+quaderno di ricerca, sonificazione stereo, esplorazione testuale delle creste e test.
+La voce 9 contiene machine learning e i confronti ML precedenti.
+
+ANNOTAZIONE ACCESSIBILE
+Inserisci intervallo inizio/fine in secondi e un'etichetta testuale,
+correggi o elimina tramite numero; ogni cambiamento genera un audit JSONL.
+Il CSV e' leggibile con gli screen reader. Esporta una Raven Selection Table
+(tab separated) per un progetto di riferimento; frequenze non indicate devono
+essere aggiunte da un annotatore in Raven quando necessarie.
+Non sono presenti strumenti grafici proprietari per Raven.
+
+ANALISI DI AUDIO LUNGHISSIMI
+Legge un blocco per volta senza caricare tutto in memoria; crea checkpoint
+in una cartella dedicata. Con lo stesso comando riprende dal blocco successivo.
+Se sorgente, hash SHA-256 o parametri cambiano, richiede una nuova cartella.
+La soglia e' stimata per blocco, quindi i confini di un evento che attraversa
+i blocchi devono essere verificati. I risultati sono candidati, non richiami certi.
+
+RICERCA PER TEMPLATE
+Confronto di un clip di riferimento con un altro audio allo stesso sampling rate;
+nessun ricampionamento automatico nascosto. Punteggio spettrale non calibrato:
+una similarita alta non dimostra una specie o lo stesso individuo.
+Il comando attuale accetta target fino a 300 s per controllo della memoria.
+
+CLICK E FISCHI
+Misure preliminari di impulsi e treni, con intervalli interclick,
+e traiettorie tonali candidate con pendenza. Rilevare un picco non significa
+aver riconosciuto un click di cetaceo. Per ultrasuoni serve una registrazione
+ad adeguata frequenza di campionamento.
+
+CONFRONTO STATISTICO
+CSV con colonne condition,recording,spectral_centroid_hz (o un'altra metrica).
+Il programma fa media per registrazione, bootstrap per registrazione e
+permutazione fra gruppi (minimo 3 registrazioni per condizione); evita di
+considerare frame sovrapposti come osservazioni indipendenti.
+Sono test esplorativi, non controllano automaticamente confondenti o causalita.
+
+QUADERNO
+Salva note con data UTC e contesto; crea TXT accessibile e, se e'
+installato python-docx, anche Word DOCX leggibile da screen reader.
+
+SONIFICAZIONE
+Da CSV con colonne track,time_s,frequency_hz. Produce stereo WAV,
+legenda CSV e rapporto. La posizione stereo distingue tracce, NON e'
+localizzazione fisica 3D. Frequenze rimappate, non misure acustiche dirette.
+
+ESEMPI DI COMANDI, DA TERMINALE NELLA CARTELLA DEL PROGRAMMA
+  python laboratorio_bioacustica_pro.py --research test
+  python laboratorio_bioacustica_pro.py --research stream --research-source registrazione.wav --research-output Risultati/Lunga --research-block-s 30
+  python laboratorio_bioacustica_pro.py --research template --research-reference riferimento.wav --research-source altro.wav --research-start 0 --research-end 1 --research-output Risultati/Template
+  python laboratorio_bioacustica_pro.py --research clicks --research-source registrazione.wav --research-output Risultati/Click
+  python laboratorio_bioacustica_pro.py --research whistles --research-source registrazione.wav --research-output Risultati/Fischi
+  python laboratorio_bioacustica_pro.py --research stats --research-table gruppi.csv --research-output Risultati/Statistica
+  python laboratorio_bioacustica_pro.py --research notebook --research-output Risultati/Studio --research-notes 'Ipotesi da verificare'
+  python laboratorio_bioacustica_pro.py --research sonify --research-table punti_fischi.csv --research-output Risultati/Suoni
+  python laboratorio_bioacustica_pro.py --research annotate --research-table annotazioni.csv --research-action add --research-source file.wav --research-start 1 --research-end 2 --research-label candidato
+
+LIMITAZIONI
+La ricerca di eventi a blocchi ha soglia locale. La ricerca template e' comparativa.
+Gli intervalli statistici misurano instabilita' della metrica scelta nelle registrazioni
+campionate, non la probabilita' che un suono provenga da un animale.
+I test usano anche balena.wav, ma non esiste ancora validazione biologica
+su un dataset indipendente annotato. I WAV NOAA non erano presenti nel kit allegato.
+Localizzazione multicanale sperimentale resta nel modulo ML della versione 3.0.
+Modelli neurali preaddestrati non inclusi (non sono stati scaricati pesi).
+
+TEST
+  python laboratorio_bioacustica_pro.py --self-test
+  python laboratorio_bioacustica_pro.py --research test
+  python test_ml_completo.py
+
+AGGIORNAMENTO 4.1 — OTTIMIZZAZIONE SENZA NUOVE IPOTESI BIOLOGICHE
+- Calcolo energia del rilevamento a blocchi tramite somme cumulative: stessa segmentazione
+  verificata su campioni sintetici, senza media ripetuta su ogni finestra.
+- Esplorazione dei progetti meno ridondante quando le cartelle si contengono a vicenda.
+  Le cartelle indipendenti continuano ad essere cercate.
+- CSV del motore principale, ML e ricerca scritti prima in un file temporaneo
+  nella stessa cartella e poi sostituiti in un'unica operazione. Se la scrittura
+  viene interrotta prima del completamento il vecchio CSV resta intatto.
+- JSON del modulo ML ora salvati con la stessa protezione.
+- Validazione preventiva dei parametri di streaming e della banda dei fischi.
+- Nuova suite test_ottimizzazione.py (test prima dell'installazione).
+- Uscita da terminale con Control+C e fine input senza traceback per gli screen reader.
+
+IMPORTANTE: file su iCloud e OneDrive sono sempre sincronizzati da quei servizi;
+la sostituzione locale atomica non può impedire conflitti se due dispositivi
+scrivono contemporaneamente lo stesso progetto. Evita analisi simultanee sullo
+stesso nome di cartella e attendi il completamento della sincronizzazione.
+
+ACCESSIBILITÀ: menu testuali e rapporti rimangono compatibili con l'uso da tastiera;
+VoiceOver su Mac e NVDA su Windows devono ancora essere testati sui dispositivi
+fisici: non è stata certificata l'accessibilità con i due screen reader.
+
+TEST AGGIUNTIVO:
+  python test_ottimizzazione.py
+
+NUOVO PACCHETTO: Bioacustica_Pro_4_1_Ottimizzata_Mac_Windows_iCloud.zip
+Il nome dei file Python e il comando di avvio rimangono invariati.

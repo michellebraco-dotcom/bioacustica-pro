@@ -1,0 +1,1 @@
+5.1: recuperato navigatore testuale accessibile dello spettrogramma da matrici_spettrogramma.npz delle versioni storiche; menu principale 2, seconda voce. Non legge automaticamente tutte le nuove analisi se manca il file NPZ. Progetti esistenti non modificati. Distinguere dB digitali da dB SPL.

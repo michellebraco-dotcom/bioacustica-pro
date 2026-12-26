@@ -1,0 +1,20 @@
+BIOACUSTICA PRO 5.5.2 - CAMBIAMENTI IMPORTANTI
+
+Versione di prova separata, derivata dalla 5.5.1. Le cinque registrazioni
+originali sono state elaborate piu volte in ambiente isolato.
+
+Evidenze: 22/22 esecuzioni su audio originali e trasformati; 24/24 prove
+sintetiche sulla stima F0 (20 casi armonici a frequenza nota e 4 negativi).
+Il numero finale di test software e' consultabile nel collaudo incluso.
+
+Miglioramenti: qualita per-evento, controllo di appiattimenti e clipping,
+esclusione delle misure compromesse dal confronto, raggruppamenti solo a
+campionamento uguale, maggiore prudenza sulla F0 delle registrazioni lunghe,
+intervalli temporali allineati ai campioni elaborati.
+
+I test non certificano che una specie sia stata identificata o che due
+registrazioni siano comparabili scientificamente. La soglia del 15% per la F0
+concordante e le soglie di qualita sono euristiche e soggette a validazione.
+
+I rapporti scientifici prodotti nel Mac restano completi e navigabili.
+Il rapporto di collaudo esteso e' fornito separatamente con lo ZIP.

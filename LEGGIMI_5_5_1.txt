@@ -1,0 +1,29 @@
+BIOACUSTICA PRO 5.5.1 - AGGIORNAMENTO SPERIMENTALE
+
+Correzioni verificate con test sintetici:
+1. Non si limita piu' automaticamente a 60 il numero di eventi da descrivere. Per imporre un limite esplicito usare --max-events NUMERO.
+2. Gli eventi del ML esattamente alla soglia di 80 millisecondi vengono valutati per numero reale di campioni, non con una differenza di float.
+3. Confronto multiplo e confronto a due progetti applicano gli stessi filtri. Eventi brevi < 80 ms, audio molto saturi (>= 10% clipping) e intervalli globali fallback non entrano nelle coppie classificate per distanza. Le esclusioni sono scritte per evento nel rapporto e in CSV.
+4. Il confronto usa ancora cinque caratteristiche non armonizzate fra diversi campionamenti: e' esplorativo, NON riconosce specie ne' vocalizzazioni equivalenti.
+5. Il confronto produce anche rapporto_completo_analisi_e_confronto_accessibile.txt, che raccoglie tutti i rapporti unificati dei progetti selezionati, insieme alle informazioni sul confronto.
+6. Ricerca frequenza fondamentale a partire da 10 Hz (configurabile con --f0-min), con finestre temporali piu' ampie a frequenza bassa: una stima resta sempre una candidata, non una identificazione biologica.
+
+INSTALLAZIONE SENZA MODIFICARE LA VERSIONE STABILE:
+Estrarre lo ZIP in una cartella sul Mac o PC.
+Nel Terminale entrare nella cartella Bioacustica_5_5_1 e lanciare:
+python3 prepara_versione_55_sicura.py
+Prepara una copia separata in ~/Documents/Bioacustica/Versioni/Bioacustica_5_5_1_Prova.
+Non sostituisce la versione 5.3.3 stabile; non installa le dipendenze Python.
+Se la cartella di destinazione esiste gia', l'installatore si rifiuta di sovrascriverla.
+Per verificare il pacchetto prima dell'installazione: python3 test_installazione_prova_55.py.
+
+ESEMPIO TEST E CONFRONTO:
+python3 laboratorio_bioacustica_pro.py --file /percorso/file.wav --out /percorso/Risultati
+python3 laboratorio_bioacustica_pro.py --compare-many /percorso/analisi_1 /percorso/analisi_2 --out /percorso/Confronto
+
+LIMITI:
+Restano da eseguire test su hardware Mac/Windows, VoiceOver e NVDA, e una validazione biologica con annotazioni indipendenti. Audio con clipping intenso non puo' essere riparato dal software. Il confronto non corregge automaticamente le differenze di banda dell'idrofono e di campionamento.
+
+ULTERIORE MISURA DI CONTROLLO:
+Il confronto ora separa le coppie di eventi registrati con frequenza di campionamento uguale da quelle a frequenza diversa o ignota. Tutte le distanze sono conservate per la tracciabilita in tutte_le_coppie_eventi.csv; soltanto le prime entrano nella classifica (coppie_campionamento_omogeneo.csv). Le altre sono elencate in coppie_campionamento_diverso_o_ignoto.csv e non presentate come somiglianze.
+ATTENZIONE: stessa frequenza di campionamento NON significa automaticamente stessa banda effettiva, stesso idrofono o identificazione biologica. Per questo l'analisi e esplorativa.

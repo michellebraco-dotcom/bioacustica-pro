@@ -1,0 +1,5 @@
+Bioacustica Pro 4.5 - Menu confronti unificato nella voce 6.
+Confronto di due progetti, multiplo, registrazioni aggregate e DTW delle creste.
+Menu ML senza i due confronti duplicati.
+DTW esplorativo su due CSV tempo-frequenza; non identifica specie.
+Gli indici ecoacustici standard ACI/NDSI non sono aggiunti: richiedono bande e calibrazioni documentate per interpretazioni affidabili.

@@ -1,0 +1,6 @@
+BIOACUSTICA PRO 5.6.9 SPERIMENTALE
+Modelli JSON: controllo finitezza e overflow; open-set sperimentale per nuovi modelli con gruppi sufficienti. I vecchi modelli mantengono la soglia storica. La CV storica valuta il classificatore chiuso, non il gate open-set.
+Menu controlli scientifici, voce 4: percorso CSV nuovo facoltativo per esportare tutti gli eventi. Se l'analisi fallisce il CSV puo essere parziale; non sovrascrive file esistenti.
+Somiglianze: confronti vettoriali a blocchi; limiti espliciti per coppia e globali. Dividere il catalogo se superati.
+Dipendenze: versioni osservate Linux, non lock completo Mac/Windows. Audit vulnerabilita e validazione Watkins/WHOI ancora necessari.
+Firme opzionali e struttura installazione invariate.

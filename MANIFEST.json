@@ -1,0 +1,102 @@
+{
+  "version": "1.0",
+  "description": "Sorgenti pubbliche per prove tecniche bioacustiche; nessuna etichetta è validata automaticamente",
+  "sources": [
+    {
+      "id": "megattera_nave",
+      "name": "Megattera con nave",
+      "type": "soundscape_misto",
+      "format": "wav",
+      "default": true,
+      "source": "NOAA PMEL Acoustics Program",
+      "source_page": "https://www.pmel.noaa.gov/acoustics/multimedia.html",
+      "url": "https://www.pmel.noaa.gov/acoustics/multimedia/HB-ship-SBNMS.wav",
+      "license_note": "NOAA PMEL: materiali pubblici salvo eccezioni indicate; citare NOAA PMEL e URL. Controllare eventuali ulteriori crediti.",
+      "notes": "Contiene megattera e rumore di nave: NON etichetta pulita di megattera."
+    },
+    {
+      "id": "megattera_gamberetti",
+      "name": "Megattera con gamberetti schioccanti",
+      "type": "soundscape_misto",
+      "format": "wav",
+      "default": true,
+      "source": "NOAA PMEL Acoustics Program",
+      "source_page": "https://www.pmel.noaa.gov/acoustics/multimedia.html",
+      "url": "https://www.pmel.noaa.gov/acoustics/multimedia/HB-ship-AMSNP.wav",
+      "license_note": "NOAA PMEL: materiali pubblici salvo eccezioni indicate; citare NOAA PMEL e URL.",
+      "notes": "Contiene megattera e gamberetti; nome del file PMEL non necessariamente corrisponde esattamente alla descrizione: verificare metadata."
+    },
+    {
+      "id": "pesce_damigella",
+      "name": "Pesce damigella",
+      "type": "pesce",
+      "format": "wav",
+      "default": true,
+      "source": "NOAA PMEL Acoustics Program",
+      "source_page": "https://www.pmel.noaa.gov/acoustics/multimedia.html",
+      "url": "https://www.pmel.noaa.gov/acoustics/multimedia/Damselfish%20Clip_American%20Samoa%20Hydrophone.wav",
+      "license_note": "NOAA PMEL: materiali pubblici salvo eccezioni indicate; citare NOAA PMEL e URL.",
+      "notes": "Esempio di suono di pesce; registrazione ambientale potenzialmente con altre sorgenti."
+    },
+    {
+      "id": "balenottera_azzurra",
+      "name": "Balenottera azzurra AB call",
+      "type": "cetaceo_bassa_frequenza",
+      "format": "wav",
+      "default": true,
+      "source": "NOAA PMEL Acoustics Program",
+      "source_page": "https://www.pmel.noaa.gov/acoustics/multimedia.html",
+      "url": "https://www.pmel.noaa.gov/acoustics/multimedia/NETS_bluWhale.wav",
+      "license_note": "NOAA PMEL: materiali pubblici salvo eccezioni indicate; citare NOAA PMEL e URL.",
+      "notes": "La frequenza dei suoni può essere molto bassa; verificare eventuale modifica della velocità di riproduzione."
+    },
+    {
+      "id": "traffico_navi",
+      "name": "Traffico navale Challenger Deep",
+      "type": "antropogenico",
+      "format": "wav",
+      "default": false,
+      "source": "NOAA PMEL Acoustics Program",
+      "source_page": "https://www.pmel.noaa.gov/acoustics/multimedia.html",
+      "url": "https://www.pmel.noaa.gov/acoustics/multimedia/ChallengerDeep_25June2020-011003_ShipGlorius_modem_x10%20%282%29.wav",
+      "license_note": "NOAA PMEL: materiali pubblici salvo eccezioni indicate; citare NOAA PMEL e URL.",
+      "notes": "Attenzione: dal nome del file sembra riprodotto x10. NON utilizzare frequenze come valori fisici originali senza controllare il fattore di velocità."
+    },
+    {
+      "id": "delfino_tursiope_250khz",
+      "name": "Tursiope nel Mediterraneo, minuto 8",
+      "type": "cetaceo_alta_frequenza",
+      "format": "wav",
+      "default": false,
+      "source": "Chaparro Elias et al. (2025), Zenodo DOI 10.5281/zenodo.15673861",
+      "source_page": "https://zenodo.org/records/15673861",
+      "url": "https://zenodo.org/records/15673861/files/006_08_094230_250kHz.WAV?download=1",
+      "license_note": "CC BY 4.0, attribuire gli autori e il DOI. File circa 30 MB.",
+      "notes": "WAV 250 kHz, 1 minuto. NON ricampionare a 12 kHz per testare click ultrasonici. Contiene circa nove fischi e altri suoni; non è ground truth per ogni evento."
+    },
+    {
+      "id": "noaa_tursiope_mp3",
+      "name": "Tursiope, clip dimostrativo",
+      "type": "cetaceo",
+      "format": "mp3",
+      "default": false,
+      "source": "NOAA Fisheries Passive Acoustics",
+      "source_page": "https://www.fisheries.noaa.gov/national/science-data/sounds-ocean-mammals",
+      "url": "https://www.fisheries.noaa.gov/s3/2023-04/Tutr-multisound-NOAA-PAGroup-03-bottlenose-dolphin-clip.mp3",
+      "license_note": "Clip pubblicato da NOAA, citare la fonte; verificare le condizioni specifiche prima della redistribuzione.",
+      "notes": "MP3 dimostrativo, possibile compressione con perdita. Per confronti sulle frequenze originali verificare eventuale manipolazione."
+    },
+    {
+      "id": "noaa_capodoglio_mp3",
+      "name": "Capodoglio, sequenze di click",
+      "type": "cetaceo_impulsivo",
+      "format": "mp3",
+      "default": false,
+      "source": "NOAA Fisheries Passive Acoustics",
+      "source_page": "https://www.fisheries.noaa.gov/national/science-data/sounds-ocean-mammals",
+      "url": "https://www.fisheries.noaa.gov/s3/2023-04/Phma-clicks-NOAA-PAGroup-01-sperm-clip.mp3",
+      "license_note": "Clip pubblicato da NOAA, citare la fonte; verificare le condizioni specifiche prima della redistribuzione.",
+      "notes": "Click di capodoglio; MP3 dimostrativo, non usarlo per misure assolute o caratteristiche ultrasoniche senza dati originali."
+    }
+  ]
+}

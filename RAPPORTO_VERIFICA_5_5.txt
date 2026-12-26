@@ -1,0 +1,17 @@
+BIOACUSTICA PRO 5.5 - CONTROLLO PACCHETTO (02/11/2026)
+
+Sono stati eseguiti i 24 test presenti nel pacchetto originale: 23 nello stesso ciclo,
+uno separatamente dopo il limite temporale globale. Tutti hanno restituito esito PASS.
+Attenzione: il test wavelet 4.8 consente uno SKIP se PyWavelets non e installato;
+qui PyWavelets non era disponibile, quindi la parte wavelet non e stata collaudata.
+
+Correzioni non algoritmiche:
+- Aggiornato registro SHA-256 in modo che tutte le impronte dei file corrispondano.
+- Aggiornato preparatore 5.5 per copiare MANIFEST.json, modelli CSV e documentazione.
+- Aggiunto controllo del registro SHA-256 originale prima di preparare la copia.
+- Aggiunto test di installazione isolata che verifica il catalogo dei campioni.
+- Evidenziate le istruzioni dell'installatore storico nella guida 4.1.
+
+La versione stabile 5.3.3 non e stata modificata.
+Non sono stati eseguiti test su Mac fisico, VoiceOver, NVDA o dataset biologici annotati
+indipendenti. I modelli NON sono una validazione di riconoscimento di specie.

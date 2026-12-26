@@ -1,0 +1,15 @@
+BIOACUSTICA PRO 5.5 - SPERIMENTALE
+
+Questa versione NON sostituisce automaticamente la 5.3.3 installata.
+Avviare da una cartella separata: python laboratorio_bioacustica_pro.py
+Menu 5 > Ricerca vocalizzi 5.5.
+
+Nuove funzioni: generazione CSV per annotazioni umane; lettura e controllo intervalli annotati; raggruppamento esplorativo di eventi; sequenze in base agli intervalli; statistiche e tendenze temporali; confronto descrittivo tra registrazioni; rapporti .txt e .docx (per .docx installare python-docx).
+
+Gia presenti e riutilizzate: rilevamento eventi 5.4, confronti e validazione, filtri/riduzione rumore nel menu 4, esploratore accessibile di spettrogrammi nel menu 2, strumenti di ricerca nel menu 6.
+
+LIMITI: i gruppi NON sono specie. Le sequenze sono definite solo da vicinanza temporale, non da struttura biologica dimostrata. Il confronto tra periodi non corregge differenze di sensibilita o condizioni. Il filtro audio esistente non equivale a separazione di piu animali sovrapposti: una vera separazione delle sorgenti NON e ancora implementata. L'assistente scientifico conversazionale automatico NON e implementato. I rapporti descrivono i dati, non verificano ipotesi in autonomia.
+
+Test eseguiti in ambiente di sviluppo: test_55.py, test_vocalizzi_54.py, test_533_menu.py, test_45.py fino a test_53.py e test_532_menu.py: superati. Non equivale a collaudo completo sul Mac dell'utente.
+
+Non cancellare versioni precedenti, registrazioni o test storici.

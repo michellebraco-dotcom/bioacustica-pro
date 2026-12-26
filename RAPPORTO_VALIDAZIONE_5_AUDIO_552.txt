@@ -1,0 +1,72 @@
+BIOACUSTICA PRO 5.5.2 - RAPPORTO DI COLLAUDO APPROFONDITO, ACCESSIBILE
+Data: 2 novembre 2026. Tutto eseguito su copie isolate; nessuna installazione macOS/Windows effettuata.
+
+1. CONCLUSIONE
+22/22 esecuzioni su registrazioni reali e loro trasformazioni completate senza errore; 5 originali preservati, hash SHA-256 invariati.
+27/27 test automatici passati prima dell’aggiunta del benchmark F0 esteso; benchmark F0 sintetico 20/20 casi noti e 4/4 controlli negativi.
+Aggiunto nel pacchetto anche il test_f0_benchmark_552.py; il conteggio finale dei test unitari è nel rapporto collaudo allegato.
+Nessuna di queste prove certifica il riconoscimento biologico delle specie, l’indipendenza statistica dei vocalizzi, la calibrazione idrofonica o la fruibilità con screen reader su Mac/Windows.
+
+2. RISULTATI CINQUE FILE ORIGINALI
+Balena: eventi analizzati 4; ML validi 3; esclusi dal ML 1; clipping 0.001%; F0 globale non_determinabile.
+Balenottera azzurra: eventi analizzati 1; ML validi 1; esclusi dal ML 0; clipping 0.002%; F0 globale 15.00 Hz, solo candidata.
+Megattera con nave: eventi analizzati 1; ML validi 1; esclusi dal ML 0; clipping 44.290%; F0 globale non_interpretabile_saturazione.
+Megattera con gamberetti: eventi analizzati 10; ML validi 5; esclusi dal ML 5; clipping 0.000%; F0 globale 349.00 Hz, solo candidata.
+Pesce damigella: eventi analizzati 72; ML validi 34; esclusi dal ML 38; clipping 0.000%; F0 globale non_determinabile.
+
+3. CONFRONTO AUTOMATICO FRA LE CINQUE REGISTRAZIONI
+Eventi descritti: 88; ammessi al confronto: 43; esclusi con motivazione: 45.
+Coppie descrittive calcolate: 329; con frequenza di campionamento uguale: 170; a frequenza diversa/ignota fuori classifica: 159.
+Gruppi di campionamento per i cluster: 1 (solo fra registrazioni a 5000 Hz).
+Le distanze non misurano probabilità che due vocalizzi siano della stessa specie. Il medesimo campionamento NON garantisce stessi idrofoni, bande, rumori o condizioni di acquisizione.
+
+4. TEST DI ROBUSTEZZA
+Per ogni registrazione: originale, volume -6 dB, rumore gaussiano aggiunto circa 20 dB sotto RMS, ricampionamento 2x. Inoltre ritardo +250 ms per balenottera e pesce damigella. Totale 22 elaborazioni.
+Balena; volume_meno6db: eventi 4 -> 4 (delta +0); ML 3 -> 3 (delta +0); F0 non_determinabile.
+Balena; rumore20db: eventi 4 -> 4 (delta +0); ML 3 -> 3 (delta +0); F0 non_determinabile.
+Balena; ricampionamento_2x: eventi 4 -> 4 (delta +0); ML 3 -> 3 (delta +0); F0 non_determinabile.
+Balenottera azzurra; volume_meno6db: eventi 1 -> 1 (delta +0); ML 1 -> 1 (delta +0); F0 candidata_coerente_non_validata a 15.00 Hz.
+Balenottera azzurra; rumore20db: eventi 1 -> 1 (delta +0); ML 1 -> 1 (delta +0); F0 candidata_coerente_non_validata a 15.04 Hz.
+Balenottera azzurra; ricampionamento_2x: eventi 1 -> 1 (delta +0); ML 1 -> 1 (delta +0); F0 candidata_coerente_non_validata a 15.00 Hz.
+Balenottera azzurra; ritardo_250ms: eventi 1 -> 1 (delta +0); ML 1 -> 1 (delta +0); F0 candidata_coerente_non_validata a 15.00 Hz.
+Megattera con nave; volume_meno6db: eventi 1 -> 1 (delta +0); ML 1 -> 1 (delta +0); F0 non_interpretabile_saturazione.
+Megattera con nave; rumore20db: eventi 1 -> 1 (delta +0); ML 1 -> 1 (delta +0); F0 non_interpretabile_saturazione.
+Megattera con nave; ricampionamento_2x: eventi 1 -> 1 (delta +0); ML 1 -> 1 (delta +0); F0 non_interpretabile_saturazione.
+Megattera con gamberetti; volume_meno6db: eventi 10 -> 10 (delta +0); ML 5 -> 5 (delta +0); F0 candidata_coerente_non_validata a 349.00 Hz.
+Megattera con gamberetti; rumore20db: eventi 10 -> 10 (delta +0); ML 5 -> 6 (delta +1); F0 candidata_coerente_non_validata a 345.55 Hz.
+Megattera con gamberetti; ricampionamento_2x: eventi 10 -> 10 (delta +0); ML 5 -> 5 (delta +0); F0 candidata_coerente_non_validata a 349.00 Hz.
+Pesce damigella; volume_meno6db: eventi 72 -> 72 (delta +0); ML 34 -> 34 (delta +0); F0 non_determinabile.
+Pesce damigella; rumore20db: eventi 72 -> 68 (delta -4); ML 34 -> 32 (delta -2); F0 non_determinabile.
+Pesce damigella; ricampionamento_2x: eventi 72 -> 72 (delta +0); ML 34 -> 34 (delta +0); F0 non_determinabile.
+Pesce damigella; ritardo_250ms: eventi 72 -> 74 (delta +2); ML 34 -> 34 (delta +0); F0 non_determinabile.
+Nel pesce damigella il rumore produce 68 eventi anziché 72 e lo spostamento temporale 74 anziché 72: la segmentazione dipende da questi fattori. Non interpretare i numeri come conteggio certo di richiami biologici.
+La diminuzione del volume di un file già clippato NON recupera il segnale perso: il programma ora intercetta anche appiattimenti ripetuti che possono persistere dopo riduzione del volume.
+
+5. FREQUENZA FONDAMENTALE (F0) SU SEGNALI A VERITÀ NOTA
+20 segnali sintetici a 15, 30, 80, 190 e 350 Hz (armonici puri, aggiunta di rumore e fondamentale assente): 20/20 stime entro 2 Hz o 6% dalla F0 generata.
+Quattro segnali non tonali sintetici (silenzio, rumore bianco, rumore filtrato in basso, click irregolari): quattro senza falsa F0 globale.
+Nella balenottera azzurra la F0 globale resta una candidata non validata di circa 15 Hz (22/62 finestre), stabile nei test di ricampionamento e rumore indicati. Non è prova della specie né della sorgente del suono.
+Una F0 globale necessita ora almeno 15% di finestre concordanti (minimo tre): il segnale del pesce damigella ricampionato con 4/70 finestre non viene più dichiarato coerente.
+
+6. INTERVENTI NEL PROGRAMMA 5.5.2
+- Qualità digitale specifica per evento: clipping percentuale, picco e RMS digitali, e indicatore di appiattimenti ripetuti della forma d’onda.
+- Esclusione motivata degli eventi con clipping >=1% o appiattimenti >=1%, e dei file con clipping >=10% o appiattimenti >=1%, dalle classifiche principali.
+- F0 globale conservata come dato grezzo quando il segnale è compromesso, ma marcata come non interpretabile nel rapporto.
+- Cluster esplorativi calcolati soltanto dentro gruppi con frequenza di campionamento uguale e almeno due registrazioni; etichette locali.
+- F0 globale con copertura temporale minima del 15% delle finestre, senza inventare una stima per serie discontinue.
+- Coordinate temporali degli eventi calcolate da indici di campione realmente estratti; conservo la tracciabilità nel CSV/JSON.
+- Pacchetto e installatore con impronte SHA-256 di tutti i file inclusi.
+
+7. LIMITI E AZIONI FUTURE
+Mancano annotazioni biologiche indipendenti, registrazioni replicate per individui/sessioni e calibrazione degli strumenti: non si possono calcolare sensibilità e specificità scientifiche del riconoscimento.
+La versione rimane di prova, installabile separatamente dalla stabile. Non ho potuto eseguire test manuali con VoiceOver/NVDA sul dispositivo dell’utente.
+PyWavelets non è disponibile in questo ambiente: test opzionali wavelet non verificati. Installazione della dipendenza non riuscita in assenza di accesso rete; non equivale a un problema del programma.
+Soglie 1%, 10%, 15% sono euristiche conservative, non limiti universali di bioacustica; vanno tarate su un dataset annotato indipendente.
+Per confronti statistici su vocalizzazioni, evitare di trattare più eventi della stessa registrazione come campioni indipendenti (pseudoreplicazione); usare validazione per registrazione/sessione/individuo.
+
+8. RIFERIMENTI METODOLOGICI
+NOAA NCEI, Passive Acoustic Data: https://www.ncei.noaa.gov/products/passive-acoustic-data (metadati, idrofoni e calibrazione).
+Bradfer-Lawrence e colleghi, Using acoustic indices in ecology (Methods in Ecology and Evolution, 2023): https://besjournals.onlinelibrary.wiley.com/doi/full/10.1111/2041-210X.14194 (pseudoreplicazione, scaling, validazione).
+A Collection of Best Practices for the Collection and Analysis of Bioacoustic Data (Applied Sciences, 2022): https://www.mdpi.com/2076-3417/12/23/12046 (indipendenza train/test e registratori).
+
+APPENDICI DIGITALI: rapporto_completo_analisi_e_confronto_accessibile.txt (integrale) e CSV di robustezza. I dati personali non sono inferiti dai nomi dei file.

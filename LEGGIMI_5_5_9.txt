@@ -1,0 +1,21 @@
+BIOACUSTICA PRO 5.5.9 — RICERCA AGGIORNAMENTI MULTIPIATTAFORMA
+
+Nel menu 7 Aggiornamenti e manutenzione:
+- Cerca ZIP nelle cartelle Download native di macOS, Windows e Linux.
+- Su Windows legge anche la cartella Download personalizzata nelle preferenze del sistema, se disponibile.
+- Includi facoltativamente Downloads di iCloud, OneDrive o una cartella scelta.
+- Cerca in qualsiasi cartella indicando il percorso.
+- Seleziona un file ZIP esplicito in qualsiasi cartella per l'installazione.
+- Non scarica aggiornamenti dalla rete; ricerca solo file gia presenti.
+
+COMANDI (dopo l'installazione)
+python aggiorna_bioacustica.py --cerca
+python aggiorna_bioacustica.py --cerca --cartella "PERCORSO_CARTELLA"
+python aggiorna_bioacustica.py --zip "PERCORSO_DEL_FILE.zip" --installa
+
+La cartella del programma e dei dati resta quella preesistente, con
+Programma, Archivio, Versioni, Strumenti, Registrazioni, Risultati e Dataset separati.
+Verifica SHA-256, backup e conferma rimangono attivi.
+Nessuna dipendenza obbligatoria da iCloud Drive.
+
+NOTA: gli algoritmi di analisi bioacustica non sono stati modificati.

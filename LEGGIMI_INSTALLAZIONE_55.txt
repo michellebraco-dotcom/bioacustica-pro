@@ -1,0 +1,26 @@
+BIOACUSTICA PRO 5.5.2 - INSTALLAZIONE SPERIMENTALE SICURA
+
+Questa versione NON sostituisce la versione 5.3.3 stabile e NON modifica gli audio originali.
+Estrai lo ZIP: troverai la cartella Bioacustica_5_5_2.
+
+Apri Terminale sul Mac. Entra nella cartella estratta e avvia:
+python3 prepara_versione_55_sicura.py
+
+La copia di prova verra creata in:
+~/Documents/Bioacustica/Versioni/Bioacustica_5_5_2_Prova
+
+La copia non viene creata se la destinazione esiste gia. L'installer controlla
+impronte SHA-256, sintassi Python e presenza del catalogo campioni MANIFEST.json.
+NON usare installa_sicuro.py: si riferisce a una versione storica.
+
+Per eseguire il programma, usando il Python in cui sono state installate le dipendenze:
+python3 ~/Documents/Bioacustica/Versioni/Bioacustica_5_5_2_Prova/laboratorio_bioacustica_pro.py
+
+L'installer non aggiunge automaticamente librerie Python o modifica l'ambiente della
+versione stabile. I pacchetti richiesti sono elencati nel file requirements_ml.txt.
+
+Per eseguire tutti i test del pacchetto ZIP, usa il Terminale nella cartella estratta:
+python3 collaudo_completo_55.py --out collaudo_552
+
+Vedi NOVITA_5_5_2.txt e RAPPORTO_VALIDAZIONE_5_AUDIO_552.txt.
+Queste prove NON certificano accuratezza biologica o accessibilita' VoiceOver/NVDA.

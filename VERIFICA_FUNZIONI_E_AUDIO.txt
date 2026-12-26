@@ -1,0 +1,61 @@
+BIOACUSTICA PRO 4.1 — RAPPORTO DI REGRESSIONE E OTTIMIZZAZIONE
+Data: 31 ottobre 2026.
+
+DATI REALI UTILIZZATI
+Audio: balena.wav, SHA-256 9337c8f6d4cee8df2cd4a518e27c7bc9d64ab026af4f68cc3f1d1b08c4ff535f
+6.847 secondi, 12.000 campioni/s, mono, PCM 16 bit.
+Il campione dentro lo ZIP ha lo stesso SHA-256 del file originale dell'utente.
+
+PROVA COMPLETA SU AUDIO REALE
+Analisi principale: completata, 4 eventi energetici candidati (3 principali e
+un transitorio breve), nessuna identificazione automatica di specie.
+Ricerca su template spettrale tratto 0.70-1.17 s sullo stesso audio: 21 picchi
+sopra soglia predefinita; score massimo 0.998. Attenzione: ripetizioni
+multiple dipendono dalla soglia e dalla sovrapposizione; non equivalgono
+ai 21 richiami indipendenti.
+Analisi a blocchi di 2 s: 4 blocchi completati, 3 eventi energetici candidati.
+Non aspettarsi identica segmentazione con la prova globale: il riferimento
+energetico viene calcolato per blocco.
+Impulsi candidati: 157 picchi nell'inviluppo, 3 treni candidati.
+Tracciamento tonale: 43 tracce candidate con filtro energetico.
+Nessuno di questi numeri identifica click/fischi biologici con certezza.
+
+TEST SINTETICI E FUNZIONALI SUPERATI
+- Motore audio 3.0: YIN, cepstrum, due creste opposte, segmentazione, bootstrap.
+- Motore 2.0: click, ICI, riferimenti annotati TP/FP/FN, Wilson, calibrazione.
+- ML 3.0: 24 eventi in 8 registrazioni indipendenti, validazione per gruppo,
+  ricerca per somiglianza, clustering, active learning, sequenze, paesaggio,
+  sonificazione, localizzazione TDOA, dati ultrasonici e recupero indici.
+- 4.0: creazione/correzione annotazioni con audit ed export Raven, analisi lunga
+  con checkpoint e ripresa, confronto con template, impulsi/treni, fischi,
+  bootstrap/permutazione per intere registrazioni, quaderno, stereo WAV e CSV.
+- Installazione 4.0 in cartella isolata: completata con backup e verifica hash.
+
+LIMITAZIONI DA NON CONFONDERE CON ERRORI
+Nessun test dimostra riconoscimento corretto di specie o individui su dati biologici
+indipendenti. Precision/recall biologiche non sono disponibili senza annotazioni
+scientifiche di riferimento. I WAV del kit NOAA non erano materialmente inclusi;
+sono presenti soltanto collegamenti/script di download. La sonificazione stereo
+non rappresenta posizioni spaziali reali né audio binaurale 3D.
+L'analisi streaming non esegue ancora segmentazione globale tra tutti i blocchi:
+usa una soglia locale e tratta separatamente i confini temporali.
+L'importazione Raven esporta tempi e categorie, non selezioni in frequenza.
+Python su Windows/Mac fisici e integrazione cloud effettiva richiedono ancora
+una prova su dispositivi reali; test di installazione eseguiti qui in Linux.
+
+CONTROLLO AGGIUNTIVO VERSIONE 4.1
+- Tutti i vecchi self-test del motore acustico, ML e ricerca superati.
+- Analisi reale di balena.wav: file eventi.csv, quadri_temporali.csv,
+  creste_spettrali.csv, stime_fondamentale.csv, eventi_dettaglio.json
+  identici fra 4.0 e 4.1; numero eventi 4, F0 globale non determinabile.
+- Test di equivalenza energetica: 1 s, 8 s e 30 s di segnali con rumore e
+  tonalita sintetiche; eventi e livelli confrontati con l'algoritmo precedente.
+- Test di interruzione durante scrittura CSV: il contenuto precedente rimane intatto.
+- Test di radici annidate: una sola copia per ogni progetto, senza perdere file.
+- Test streaming: ripresa da checkpoint, stessa uscita dopo riavvio,
+  parametri invalidi rifiutati senza creare cartelle.
+- Uscita volontaria o con fine input: testo leggibile, nessun traceback.
+- Test installatore da ZIP in cartella temporanea: previsto e verificato separatamente.
+
+Nessuna affermazione di accelerazione universale: i tempi dipendono dal dispositivo
+e dal campionamento. I test sono tecnici, NON validazione biologica.

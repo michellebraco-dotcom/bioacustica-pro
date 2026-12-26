@@ -1,0 +1,64 @@
+BIOACUSTICA PRO 5.5.3 – VERIFICA SEGMENTAZIONE, WAVELET E VALIDAZIONE
+2 novembre 2026 – prove riproducibili eseguite in un ambiente Linux isolato; Mac e VoiceOver non collaudati.
+
+RISULTATO SOFTWARE
+Test automatici: 29/29 superati; controllo sintattico 53/53 file Python.
+Cinque analisi complete sui WAV originali, con ML e rapporto unificato: tutte concluse senza errore.
+Cinque test wavelet reali con backend scipy_fft_morlet_6: tutti eseguiti.
+Confronto multiplo: 88 eventi descritti; 43 confrontabili; 45 esclusi con motivazione; 329 coppie descrittive, 170 con campionamento uguale.
+Originali preservati: hash SHA-256 invariati.
+
+SEGMENTAZIONE E SENSIBILITÀ
+Il metodo classico continua a essere quello predefinito, per preservare comparabilità con la 5.5.2. Metodo RMS + isteresi disponibile con --segmentazione robusta; non è stato tarato su annotazioni biologiche.
+Il confronto affianca il metodo alternativo a tre perturbazioni ripetibili: -6 dB, rumore gaussiano a 30 dB sotto RMS, ritardo di 250 ms. IoU minima 0,25 per abbinamento uno-a-uno.
+
+balena(3).wav
+Eventi metodo classico: 4; alternativo: 8; eventi con concordanza minore di 3/4: 1.
+ - rilevatore_alternativo: 8 eventi, 3 abbinati con IoU minima, 1 mancanti, 5 aggiuntivi.
+ - volume_meno6db: 4 eventi, 4 abbinati con IoU minima, 0 mancanti, 0 aggiuntivi.
+ - rumore_aggiunto_30db_sotto_rms: 4 eventi, 4 abbinati con IoU minima, 0 mancanti, 0 aggiuntivi.
+ - ritardo_250ms: 3 eventi, 3 abbinati con IoU minima, 1 mancanti, 0 aggiuntivi.
+
+balenottera_azzurra(1).wav
+Eventi metodo classico: 1; alternativo: 1; eventi con concordanza minore di 3/4: 0.
+ - rilevatore_alternativo: 1 eventi, 1 abbinati con IoU minima, 0 mancanti, 0 aggiuntivi.
+ - volume_meno6db: 1 eventi, 1 abbinati con IoU minima, 0 mancanti, 0 aggiuntivi.
+ - rumore_aggiunto_30db_sotto_rms: 1 eventi, 1 abbinati con IoU minima, 0 mancanti, 0 aggiuntivi.
+ - ritardo_250ms: 1 eventi, 1 abbinati con IoU minima, 0 mancanti, 0 aggiuntivi.
+
+megattera_nave(1).wav
+Eventi metodo classico: 0; alternativo: 0; eventi con concordanza minore di 3/4: 0.
+ - rilevatore_alternativo: 0 eventi, 0 abbinati con IoU minima, 0 mancanti, 0 aggiuntivi.
+ - volume_meno6db: 0 eventi, 0 abbinati con IoU minima, 0 mancanti, 0 aggiuntivi.
+ - rumore_aggiunto_30db_sotto_rms: 0 eventi, 0 abbinati con IoU minima, 0 mancanti, 0 aggiuntivi.
+ - ritardo_250ms: 0 eventi, 0 abbinati con IoU minima, 0 mancanti, 0 aggiuntivi.
+
+megattera_gamberetti(1).wav
+Eventi metodo classico: 10; alternativo: 6; eventi con concordanza minore di 3/4: 1.
+ - rilevatore_alternativo: 6 eventi, 6 abbinati con IoU minima, 4 mancanti, 0 aggiuntivi.
+ - volume_meno6db: 10 eventi, 10 abbinati con IoU minima, 0 mancanti, 0 aggiuntivi.
+ - rumore_aggiunto_30db_sotto_rms: 10 eventi, 10 abbinati con IoU minima, 0 mancanti, 0 aggiuntivi.
+ - ritardo_250ms: 9 eventi, 9 abbinati con IoU minima, 1 mancanti, 0 aggiuntivi.
+
+pesce_damigella(1).wav
+Eventi metodo classico: 72; alternativo: 50; eventi con concordanza minore di 3/4: 2.
+ - rilevatore_alternativo: 50 eventi, 49 abbinati con IoU minima, 23 mancanti, 1 aggiuntivi.
+ - volume_meno6db: 72 eventi, 72 abbinati con IoU minima, 0 mancanti, 0 aggiuntivi.
+ - rumore_aggiunto_30db_sotto_rms: 71 eventi, 71 abbinati con IoU minima, 1 mancanti, 0 aggiuntivi.
+ - ritardo_250ms: 74 eventi, 71 abbinati con IoU minima, 1 mancanti, 3 aggiuntivi.
+
+TEST CON EVENTI DI RIFERIMENTO SINTETICI
+Su un segnale simulato con 5 eventi a tempi noti, il metodo RMS ha recuperato tutti i 5 senza eventi extra con i parametri della prova. Ha conservato 5 eventi con volume ridotto, ricampionamento 2x e ritardo 250ms. Con rumore sintetico di circa 25 dB sotto RMS ha recuperato almeno 4 eventi. Non equivale a una stima delle prestazioni biologiche.
+
+WAVELET
+Fallback Morlet complesso costruito con SciPy FFT quando PyWavelets è assente: uscite, frequenze e metadati verificati su 5 WAV. Il segnale sintetico a 250 Hz produce più energia nella banda 250 Hz che nelle bande 100 e 500 Hz. Non confrontare direttamente le energie prodotte dai due backend; nessuna calibrazione acustica.
+
+VALIDAZIONE SU DATI REALI: COSA MANCA
+Non esistono annotazioni biologiche indipendenti dei cinque audio; i nomi dei file non costituiscono ground truth. Pertanto NON possiamo calcolare precision, recall, specificità o accuratezza del riconoscimento delle specie per questi audio.
+La funzione già presente validate_annotations calcola TP, FP, FN, precision, recall e F1 soltanto con annotazioni esterne complete, usando abbinamento temporale uno-a-uno e IoU.
+Esempio comando: python3 laboratorio_bioacustica_pro.py --annotations riferimento.csv --analysis-dir CARTELLA_ANALISI --out CARTELLA_VALIDAZIONE
+Servono inoltre repliche indipendenti per individui/sessioni, metadati dei dispositivi, calibrazione idrofonica, controllo manuale degli eventi e prove con VoiceOver/NVDA. Le classifiche confrontano descrittori numerici, non specie.
+
+INSTALLAZIONE
+Estrai lo ZIP e avvia dalla cartella estratta: python3 prepara_versione_55_sicura.py. La nuova versione va in una cartella separata, senza sovrascrivere quella stabile. Il programma richiede librerie Python; verifica i requisiti prima di installare.
+Non sono stati copiati i WAV originali dell’utente nello ZIP del software.

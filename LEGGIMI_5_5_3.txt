@@ -1,0 +1,19 @@
+BIOACUSTICA PRO 5.5.3 - PROVA SPERIMENTALE
+
+NOVITA SCIENTIFICHE
+- Analisi di stabilita della segmentazione nei file stabilita_segmentazione_accessibile.txt, stabilita_eventi.csv e stabilita_segmentazione.json.
+- Test con volume a -6 dB, rumore sintetico a 30 dB sotto RMS e ritardo di 250 ms, oltre a un secondo rilevatore RMS a isteresi.
+- Scelta opzionale --segmentazione robusta (sperimentale); default --segmentazione classica per mantenere confrontabilita storica.
+- Wavelet Morlet con fallback SciPy FFT se PyWavelets manca; risultati relativi per bande, NON calibrati. Il backend e specificato in wavelet_metadati.json.
+- Test con eventi sintetici di verita temporale nota.
+- Validazione contro annotazioni indipendenti gia presente: --annotations annotazioni.csv --analysis-dir cartella_analisi --out cartella_risultato.
+
+ESEMPIO DI PROVA (da cartella con file .py):
+python3 laboratorio_bioacustica_pro.py --file /percorso/registrazione.wav --out /percorso/risultati --no-audio
+python3 laboratorio_bioacustica_pro.py --file /percorso/registrazione.wav --segmentazione robusta --out /percorso/risultati --no-audio
+
+INSTALLAZIONE SICURA
+Estrarre lo ZIP e lanciare python3 prepara_versione_55_sicura.py. Non sovrascrive la versione stabile o cartelle esistenti. Dipendenze obbligatorie: numpy, scipy, soundfile; scikit-learn per ML. PyWavelets opzionale.
+
+LIMITI
+Nessuno dei cinque WAV ha annotazioni biologiche indipendenti; non e possibile dichiarare quale segmentatore rilevi eventi veri o calcolare precision e recall biologiche. Congruenza fra algoritmi, variazioni artificiali e test sintetici NON equivalgono a validazione sul campo. Wavelet con backend diversi non e confrontabile quantitativamente. I risultati su audio non calibrati NON sono dB re 1 microPa.

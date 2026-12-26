@@ -1,0 +1,26 @@
+BIOACUSTICA PRO 5.6.2 - PACCHETTO SPERIMENTALE DI COLLAUDO
+
+Questo pacchetto conserva i sorgenti 5.6.0 e il controllo WAV 5.6.1.
+Aggiunge strumenti_verifica_562.py e una voce al menu 6 (Ricerca scientifica).
+Non installare sopra la versione operativa senza una verifica su una copia.
+
+NUOVE FUNZIONI:
+- Controllo WAV con durata, banda effettivamente misurabile, clipping, RMS, silenzio, canali e opposizione di fase.
+- Audit CSV di gruppi condivisi fra train, validation e test (colonne predefinite gruppo,split,specie).
+- Ispezione metadati Parquet con pyarrow opzionale, senza caricare le righe audio.
+- Rapporti in testo UTF-8: vengono creati solo se il file non esiste.
+- Menu tastiera 6 > Controlli audio, gruppi ML e Parquet 5.6.2.
+
+PROVA SENZA INSTALLARE:
+python strumenti_verifica_562.py wav /percorso/registrazione.wav
+python strumenti_verifica_562.py split /percorso/split.csv
+python strumenti_verifica_562.py parquet /percorso/dataset.parquet
+python laboratorio_bioacustica_pro.py
+
+LIMITI:
+Non modifica modelli ML, non certifica accuratezza di specie, non firma aggiornamenti.
+Non e' stato eseguito un test di compilazione .app o .exe su macOS/Windows.
+Non e' stata eseguita una prova manuale VoiceOver/NVDA.
+Il controllo WAV esamina per impostazione predefinita i primi 30 secondi, non tutto il file.
+Il controllo Parquet legge i metadati, non verifica contenuti o etichette.
+Nessun file locale dell'utente e' stato modificato.

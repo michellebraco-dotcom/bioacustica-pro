@@ -1,0 +1,71 @@
+BIOACUSTICA PRO 5.6.10 - AGGIORNAMENTO CUMULATIVO SPERIMENTALE
+
+Installazione da una versione installata (anche 5.6.0):
+1. Salva lo ZIP nella cartella Download. Non estrarlo.
+2. Avvia Bioacustica, menu 7 Aggiornamenti e manutenzione.
+3. Scegli Anteprima e installazione aggiornamento con backup, indica il file esatto se necessario.
+4. Leggi l'anteprima, conferma con AGGIORNA. Il programma si chiude.
+5. Riapri Bioacustica e controlla che annunci la versione 5.6.10.
+Il gestore verifica le impronte del pacchetto e conserva il Programma precedente
+in Versioni. Registrazioni, Risultati, Dataset_Scientifici, Archivio_iCloud e
+Archivio non sono sostituiti. Se l'app compilata non si aggiorna, leggere il
+rapporto e ricompilare dal menu 7. Non cancellare i backup finché non hai verificato
+il funzionamento. La firma digitale resta facoltativa, nessuna nuova chiave.
+
+Novità:
+- ML: il modello operativo open-set è lo stesso con cui si esegue il test
+  interno; gruppi di fit, calibrazione e test separati. Soglie empiriche
+  distinte con budget nominale congiunto 5%; non una garanzia statistica.
+  Nel file validazione_open_set.json trovi copertura, rifiuto dei noti,
+  correttezza degli accettati e correttezza contando i rifiuti come errori.
+  Se non esistono partizioni sufficienti (almeno 4 gruppi per classe),
+  stato non_valutabile, soglia storica. I vecchi JSON sono ancora leggibili.
+  Voce 13 Controlli scientifici: specie escluse con lo stesso gate,
+  sia CSV nativo ML sia CSV specie, gruppo, colonne f_*.
+- Somiglianze: voce 12. Scegli la cartella WAV, un nuovo percorso .sqlite3
+  (ad esempio in Risultati), e il numero massimo di finestre per sessione.
+  Se il risultato è parziale, rilancia la stessa voce con IDENTICO catalogo,
+  checkpoint e parametri. Le corrispondenze tra file di sessioni diverse sono
+  conservate. Non dividere il catalogo. Il checkpoint contiene firme spettrali
+  e coppie, non le registrazioni. Non cancellarlo prima della fine.
+  Il budget conta finestre temporali; una finestra multicanale può contenere
+  più firme. Tempo e disco possono crescere quadraticamente con audio simili;
+  confronti solo tra firme con stessa banda dominante; non prova identità.
+  La voce 15 esporta tutte le coppie da checkpoint a un nuovo CSV, con
+  stato completo o parziale. Anteprima limitata a 1000 coppie.
+- Qualità temporale: voce 4, scegli un nuovo CSV. Il risultato finale appare
+  solo dopo completamento. Se interrotto rimangono .parziale e .stato.json;
+  lo stato indica conteggi durevoli (aggiornati ogni 128 finestre e in caso
+  di errore gestito). Non usare il file parziale come se fosse completo.
+  Per riprendere, indica lo stesso percorso CSV, lo stesso audio e rispondi
+  s alla domanda sulla ripresa. I byte non confermati vengono troncati e
+  il conteggio riparte dall’ultima finestra confermata. Non eseguire due
+  riprese contemporanee sullo stesso file. Pubblicazione tramite hard link atomico: se il filesystem
+  non lo supporta, usare una cartella locale NTFS/APFS compatibile.
+- Compilatore aggiornato: ricerca anche un vero interprete Python su Windows
+  e Mac quando avviato dall’app autonoma, include PyArrow se disponibile e
+  i metadati delle librerie. Compilazione fisica non verificata in Linux.
+- Voce 14: diagnostica locale dipendenze, versioni e pip check. Voce 11:
+  audit facoltativo con pip-audit e accesso alla rete. Nessuna installazione
+  automatica o modifica di dataset. Da binario compilato pip check e audit
+  richiedono l’interprete Python esterno (avviare il Programma sorgente).
+- Lock con hash per il solo ambiente collaudato Linux x86_64 Python 3.12;
+  non usarlo su Mac/Windows. I requisiti degli altri ambienti restano
+  separati. AUDIT_DIPENDENZE_5610.json riguarda le 11 dipendenze elencate
+  nel lock, non l'intero ecosistema o eventuali dipendenze opzionali.
+- Collaudo locale: dalla cartella estratta (copia separata da Programma),
+  python3 collaudo_completo_55.py --out PERCORSO_NUOVO
+  Su Windows usare py invece di python3. Ogni test esegue una copia isolata
+  con HOME/USERPROFILE temporanei. Non occorre il dataset Watkins.
+
+Prove da fare su Mac e Windows, in prima persona:
+- Installazione reale tramite menu 7, avvio dell'app compilata, VoiceOver/NVDA:
+  leggere ciascun menu, digitare i percorsi, leggere i rapporti, interrompere
+  con Ctrl+C, verificare che il focus torni al menu e provare la ripresa.
+- Diagnostica voce 14 e verifica di un Parquet Watkins reale (voci 3 e 6).
+- Compilare e annotare gruppi per individuo/sessione/registrazione; evitare
+  duplicati e separare contesti. Confrontare con etichette curate da esperti.
+  Leggere validazione_open_set.json e voce 13 senza confondere le metriche
+  sintetiche con accuratezza sulle specie. Verificare anche falsi rifiuti.
+- Tempi, occupazione disco e risorse su cataloghi reali grandi; non abbiamo
+  testato l'intero corpus.

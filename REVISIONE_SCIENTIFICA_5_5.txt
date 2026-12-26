@@ -1,0 +1,12 @@
+BIOACUSTICA PRO 5.5 - REVISIONE SCIENTIFICA SPERIMENTALE
+
+Nuove opzioni del sottomenu Ricerca vocalizzi:
+5. Diagnostica WAV: picco, RMS, possibili campioni saturi e finestre silenziose.
+6. Confronto statistico esplorativo con test di permutazione per due gruppi di osservazioni indipendenti.
+7. Guida scientifica accessibile, inclusi limiti e prevenzione della pseudoreplicazione.
+
+Non sono stati duplicati algoritmi di rilevamento, confronto o raggruppamento gia esistenti.
+Non e stata implementata la separazione reale di sorgenti sovrapposte: richiede un modello appropriato e una validazione su dati reali. L'assistente scientifico e una guida deterministica, non un sistema di ragionamento automatico.
+
+Verifiche eseguite in ambiente di sviluppo: test_controlli_55.py, test_55.py, test_vocalizzi_54.py, test_533_menu.py superati.
+NON e stato eseguito il collaudo completo su Mac. NON sostituire la versione 5.3.3 funzionante.

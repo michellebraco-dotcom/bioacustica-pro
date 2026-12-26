@@ -1,0 +1,11 @@
+BIOACUSTICA PRO 4.7 - ESTENSIONE CONTROLLATA
+- Menu principale 11: filtri audio e qualità per blocchi; originale non sovrascritto.
+- Menu ML 15: ACI, NDSI, ADI, AEI, BI, con bande configurabili.
+- Indici esplorativi: non sono misure validate di biodiversità marina.
+- Esportazione CSV, rapporto TXT e provenienza SHA256 per i file filtrati.
+- Filtri streaming causali, non a fase zero: la fase può cambiare.
+- SNR non stimato in assenza di riferimento di rumore verificabile.
+NON ANCORA IMPLEMENTATI O VALIDATI: riduzione spettrale del rumore,
+wavelet/multirisoluzione, inviluppo, modulazione, correlazione incrociata
+sistematica, DBSCAN/HDBSCAN specifici, confronti con librerie di riferimento
+per ADI/AEI/BI e validazione biologica indipendente.

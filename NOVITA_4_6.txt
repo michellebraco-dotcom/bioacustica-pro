@@ -1,0 +1,1 @@
+Bioacustica Pro 4.6: indici ACI e NDSI con bande configurabili, controlli Nyquist, CSV e rapporto accessibile. Nel menu ML, voce 15. Gli indici non classificano specie e non sono validazione biologica.

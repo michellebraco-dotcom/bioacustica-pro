@@ -1,0 +1,51 @@
+BIOACUSTICA PRO 5.5.4 - DATASET E ADDESTRAMENTO RESPONSABILE
+
+1) Le cinque registrazioni dell'utente restano dati di PROVA, non verita scientifica.
+2) Per ampliare il dataset con registrazioni REALI, scaricare dal computer personale
+   un sottoinsieme della collezione storica Watkins / Woods Hole Oceanographic Institution.
+   NON USARE COMMERCIALMENTE. NON RIDISTRIBUIRE IL DATASET WHOI.
+   Crediti: Watkins Marine Mammal Sound Database, Woods Hole Oceanographic Institution.
+   Scheda archivio: https://www.whoi.edu/press-room/news-release/historic-marine-mammal-sound-archive-now-available-online/
+   Mirror comunitario: https://huggingface.co/datasets/ivangtorre/watkins-marine-mammal-full-cuts
+   Il mirror NON e una pubblicazione ufficiale WHOI: consultare i termini originari.
+
+INSTALLARE DIPENDENZE ADDIZIONALI, SOLO PER SCARICARE DA HUGGING FACE:
+python3 -m pip install datasets soundfile
+
+ACQUISIRE UN CAMPIONE (INTERNET RICHIESTA, sul computer con spazio libero):
+python3 dataset_scientifico_554.py scarica --dest Dataset_Watkins_personale --per-specie 12
+
+INDICIZZARE LE REGISTRAZIONI SCARICATE:
+python3 dataset_scientifico_554.py indicizza Dataset_Watkins_personale --out Indice_Watkins
+
+ADDESTRARE UN MODELLO ESPLORATIVO:
+python3 dataset_scientifico_554.py addestra Indice_Watkins --out Modello_Watkins
+
+CREARE UNO ZIP PERSONALE DELLE REGISTRAZIONI SCARICATE:
+python3 dataset_scientifico_554.py zip-audio Dataset_Watkins_personale --out Dataset_Watkins_uso_personale.zip
+
+Il sistema verifica SHA-256, gruppi fonte giorno-luogo, gruppi minimi per specie,
+train/test separati per gruppo e segnala i dati insufficienti. Se insufficienti
+BLOCCA addestramento specie, senza metriche inventate. Non esegue download in
+fase di installazione. L'installatore NON scarica dati e NON sovrascrive il programma stabile.
+
+LIMITI IMPORTANTI
+- Licenza WHOI personale/accademica, non commercializzare, non ridistribuire su web.
+- La fonte storica puo includere sorgenti acustiche miste e metadati incerti.
+- Le etichette non sono verifiche indipendenti di ogni singolo intervallo.
+- Giorno e luogo non garantiscono indipendenza dell'individuo o dello strumento.
+- La classificazione e di clip, NON presenza certa della specie.
+- Training CV su registrazioni non sostituisce validazione su nuove origini.
+- Non alterare autonomamente le etichette dei 5 WAV usati nei test originali.
+- Il programma principale 5.5.3 e lasciato compatibile; il nuovo modulo e separato.
+
+NOTA RETE: il dataset originale a cui punta il downloader e grande oltre 10 GB;
+lo streaming potrebbe trasferire piu dati del numero finale di clip salvati.
+In questo ambiente di test NON e stato possibile scaricare file audio esterni.
+La lista delle specie dipende dalla disponibilita reale dei metadati e delle tracce.
+
+ALTRE FONTI DOCUMENTATE (NON SCARICATE):
+- WhaleSounds CC BY 4.0, chiamate cetacei antartici: https://huggingface.co/datasets/monster-monash/WhaleSounds
+- FishSounds CC BY-NC 4.0, catalogo audio pesci: https://doi.org/10.5683/SP2/TACOUX
+- CMST humpback clips: https://cmst.curtin.edu.au/research/marine-mammal-bioacoustics/humpback-whale/
+Queste fonti hanno licenze/strutture diverse e NON vengono confuse automaticamente con il dataset WHOI.

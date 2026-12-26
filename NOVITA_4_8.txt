@@ -1,0 +1,6 @@
+BIOACUSTICA PRO 4.8 - FUNZIONI AVANZATE
+Menu principale 11, senza nuove voci principali: riduzione spettrale del rumore (con intervallo di solo rumore indicato), inviluppo e modulazione, wavelet Morlet multirisoluzione, correlazione incrociata tra due audio.
+Menu ML 2: scelta tra K-means, DBSCAN e HDBSCAN (quest'ultimo richiede scikit-learn recente).
+L'originale audio non viene sovrascritto dalla riduzione del rumore. La riduzione spettrale può creare artefatti; i suoi risultati non sostituiscono l'originale.
+PyWavelets è nuova dipendenza richiesta. Test software non equivalgono a validazione biologica.
+Limiti: la wavelet analizza i primi 30 secondi per evitare consumo eccessivo di memoria; la correlazione analizza i primi 30 secondi; non confronta automaticamente richiami non allineati. La riduzione del rumore usa una finestra scelta dall'utente, non un rilevatore automatico del rumore puro.

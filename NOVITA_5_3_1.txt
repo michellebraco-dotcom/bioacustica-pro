@@ -1,0 +1,6 @@
+BIOACUSTICA PRO 5.3.1 - CORREZIONE MENU
+- Corretto il problema che ristampava il menu storico a 11 voci quando si selezionava un'azione dal menu unificato.
+- La sezione 3 ora apre direttamente il confronto unificato senza sottomenu superfluo.
+- Le azioni storiche restano disponibili internamente per compatibilita, senza ristampare il menu obsoleto.
+- Aggiunto test_menu_53_1.py per verificare che il vecchio menu non appaia durante la navigazione.
+- La versione 5.2 installata non viene modificata da questo pacchetto di collaudo.

@@ -1,0 +1,18 @@
+BIOACUSTICA PRO 5.6.0 — COMPILAZIONE APP AUTOMATICA DOPO GLI AGGIORNAMENTI
+
+L'aggiornamento del codice continua a richiedere conferma esplicita.
+Se esiste gia una Bioacustica Pro.app (Mac) o BioacusticaPro-Windows (Windows),
+il gestore tenta di ricompilare una nuova applicazione subito dopo l'aggiornamento.
+Il pacchetto viene compilato sul sistema dell'utilizzatore: macOS produce .app,
+Windows produce .exe; un eseguibile non va trasferito fra sistemi diversi.
+La nuova app viene pubblicata solo dopo il test di avvio del binario.
+Se la compilazione fallisce, l'app precedente resta utilizzabile: l'aggiornamento
+Python puo comunque risultare completato e viene segnalato separatamente.
+Per creare l'app la prima volta: menu 7 -> Crea/ricompila applicazione.
+Servono PyInstaller e le librerie nell'ambiente Python impiegato per compilare.
+Usa prima il tuo ambiente Python; il gestore prova ~/bioacustica/.venv/bin/python su macOS.
+L'app macOS apre Terminale per conservare la navigazione accessibile con VoiceOver.
+La compilazione non avvia aggiornamenti da Internet; usa ZIP gia scaricati.
+SHA-256 controlla l'integrita, NON l'autenticita del distributore.
+Nessun sistema di firma digitale degli aggiornamenti e ancora configurato.
+Nessuna compilazione reale macOS/Windows e stata eseguita in ambiente Linux.

@@ -1,0 +1,228 @@
+#!/usr/bin/env python3
+"""Crea una copia avviabile di Bioacustica Pro per il sistema corrente.
+
+macOS: un'app .app che apre Terminale e avvia l'eseguibile autonomo incluso.
+Windows: cartella con BioacusticaPro.exe e runtime incluso (_internal).
+
+Non modifica Programma, Archivio, Registrazioni, Dataset o i backup.
+"""
+from __future__ import annotations
+
+import argparse
+import ast
+import hashlib
+import importlib.util
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+
+APP_NAME = "BioacusticaPro"
+ESSENTIAL = ("numpy", "scipy", "soundfile", "sklearn")
+OPTIONAL = ("datasets", "huggingface_hub", "pywt", "docx", "sounddevice", "pyarrow")
+RESOURCES = {"MANIFEST.json", "VERSIONE_BIOACUSTICA.json", "IMPRONTE_INSTALLAZIONE_55.json"}
+
+
+def sha256(p: Path) -> str:
+    h = hashlib.sha256()
+    with p.open("rb") as stream:
+        for b in iter(lambda: stream.read(1024 * 1024), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
+def source_files(root: Path) -> list[Path]:
+    return sorted((p for p in root.iterdir() if p.is_file() and not p.is_symlink()
+                   and (p.suffix == ".py" or p.name in RESOURCES or
+                        (p.name.startswith("MODELLO_") and p.suffix == ".csv"))), key=lambda p: p.name)
+
+
+def verify_sources(root: Path) -> tuple[list[Path], list[str]]:
+    if not root.is_dir() or root.is_symlink():
+        raise RuntimeError("Cartella Programma inesistente o collegamento simbolico")
+    sources = source_files(root)
+    if not (root / "laboratorio_bioacustica_pro.py").is_file():
+        raise RuntimeError("Manca il programma principale")
+    failures = []
+    for p in sources:
+        if p.suffix == ".py":
+            try:
+                ast.parse(p.read_bytes(), filename=str(p))
+            except (SyntaxError, OSError) as exc:
+                failures.append(f"Sintassi {p.name}: {exc}")
+    manifest = root / "IMPRONTE_INSTALLAZIONE_55.json"
+    if manifest.is_file():
+        try:
+            data = json.loads(manifest.read_text(encoding="utf-8"))
+            if not isinstance(data, dict):
+                raise ValueError("Formato registro non riconosciuto")
+            for name, expected in data.items():
+                target = root / name
+                if Path(name).name != name or target.is_symlink() or not target.is_file():
+                    failures.append("Mancante o non sicuro: " + name)
+                elif sha256(target) != expected:
+                    failures.append("SHA-256 differente: " + name)
+        except (OSError, ValueError) as exc:
+            failures.append(f"Registro SHA-256 non leggibile: {exc}")
+    else:
+        failures.append("Registro SHA-256 assente in Programma")
+    return sources, failures
+
+
+def build(args: argparse.Namespace) -> int:
+    system = sys.platform
+    if system not in ("darwin", "win32"):
+        print("Questa preparazione richiede macOS oppure Windows, non", system)
+        return 2
+    root = Path(args.programma).expanduser().resolve()
+    destination = Path(args.destinazione).expanduser().resolve()
+    files, problems = verify_sources(root)
+    if problems:
+        print("STOP: integrità non verificata. Nessun file modificato.")
+        for issue in problems:
+            print(" -", issue)
+        return 2
+
+    # Controlla la presenza delle dipendenze nell'interprete che farà il pacchetto.
+    missing_core = [p for p in ESSENTIAL if importlib.util.find_spec(p) is None]
+    missing_opt = [p for p in OPTIONAL if importlib.util.find_spec(p) is None]
+    if missing_core:
+        print("STOP: librerie fondamentali mancanti:", ", ".join(missing_core))
+        return 2
+
+    print("SISTEMA:", "macOS" if system == "darwin" else "Windows")
+    print("SORGENTE:", root)
+    print("FILE DEL PROGRAMMA:", len(files))
+    print("DESTINAZIONE:", destination)
+    print("LIBRERIE OPZIONALI NON PRESENTI:", ", ".join(missing_opt) or "nessuna")
+    if missing_opt:
+        print("ATTENZIONE: le funzioni che richiedono queste librerie potrebbero non essere disponibili.")
+
+    if args.solo_controllo:
+        print("CONTROLLO PRELIMINARE OK. Nessuna compilazione eseguita.")
+        if importlib.util.find_spec("PyInstaller") is None:
+            print("PyInstaller manca ancora: servirà per compilare.")
+        return 0
+    if importlib.util.find_spec("PyInstaller") is None:
+        print("PyInstaller mancante. Nell'ambiente Python di Bioacustica esegui:")
+        print(f'"{sys.executable}" -m pip install pyinstaller')
+        return 2
+
+    dest = destination / ("Bioacustica Pro.app" if system == "darwin" else "BioacusticaPro-Windows")
+    if dest.exists() or dest.is_symlink():
+        print("STOP: destinazione già presente, non sovrascrivo:", dest)
+        return 2
+    destination.mkdir(parents=True, exist_ok=True)
+    entry = Path(__file__).resolve().with_name("bundle_entry.py")
+    if not entry.is_file():
+        print("STOP: manca bundle_entry.py vicino al compilatore")
+        return 2
+
+    with tempfile.TemporaryDirectory(prefix="bioacustica_build_") as tmp:
+        tmp = Path(tmp)
+        source_copy = tmp / "source"
+        source_copy.mkdir()
+        for p in files:
+            shutil.copy2(p, source_copy / p.name)
+        # Verifica che la copia sia identica a quella verificata.
+        for p in files:
+            if sha256(p) != sha256(source_copy / p.name):
+                raise RuntimeError("Copia temporanea non identica: " + p.name)
+
+        command = [sys.executable, "-m", "PyInstaller", "--noconfirm", "--clean",
+                   "--onedir", "--console", "--name", APP_NAME,
+                   "--distpath", str(tmp / "dist"),
+                   "--workpath", str(tmp / "work"),
+                   "--specpath", str(tmp / "spec"),
+                   "--paths", str(source_copy),
+                   "--add-data", str(source_copy) + os.pathsep + "source"]
+        for p in files:
+            if p.suffix == ".py" and p.name != "prepara_versione_55_sicura.py":
+                command.extend(["--hidden-import", p.stem])
+        for extra in ("soundfile", "numpy", "scipy", "sklearn", "datasets", "huggingface_hub", "pywt", "docx", "sounddevice", "pyarrow"):
+            if importlib.util.find_spec(extra) is not None:
+                command.extend(["--collect-submodules", extra])
+        # Metadati necessari alla diagnostica delle versioni nel binario congelato.
+        for module, distribution in (("numpy","numpy"),("scipy","scipy"),("soundfile","soundfile"),
+                ("sklearn","scikit-learn"),("pywt","PyWavelets"),("pyarrow","pyarrow"),
+                ("datasets","datasets"),("huggingface_hub","huggingface_hub")):
+            if importlib.util.find_spec(module) is not None:
+                command.extend(["--copy-metadata",distribution])
+        command.append(str(entry))
+        print("COMPILAZIONE: il programma originale non viene modificato.", flush=True)
+        subprocess.run(command, check=True)
+
+        compiled = tmp / "dist" / APP_NAME
+        exe = compiled / (APP_NAME + (".exe" if system == "win32" else ""))
+        if not exe.is_file():
+            raise RuntimeError("La compilazione non ha prodotto un eseguibile")
+        staging = tmp / "prodotto"
+        staging.mkdir()
+        staged = staging / dest.name
+        if system == "win32":
+            shutil.copytree(compiled, staged)
+            built = staged / (APP_NAME + ".exe")
+        else:
+            # AppleScript: app locale che apre una sessione accessibile nel Terminale,
+            # conservando tutte le librerie e il binario DENTRO l'app .app.
+            apple_script = tmp / "apri_bioacustica.applescript"
+            apple_script.write_text('''on run
+    set cartellaApp to POSIX path of (path to me)
+    set eseguibile to cartellaApp & "Contents/Resources/engine/BioacusticaPro/BioacusticaPro"
+    set comando to "cd " & quoted form of (cartellaApp & "Contents/Resources/engine/BioacusticaPro") & " && exec " & quoted form of eseguibile
+    tell application "Terminal"
+        activate
+        do script comando
+    end tell
+end run
+''', encoding="utf-8")
+            subprocess.run(["osacompile", "-o", str(staged), str(apple_script)], check=True)
+            inner = staged / "Contents" / "Resources" / "engine" / APP_NAME
+            inner.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copytree(compiled, inner)
+            built = inner / APP_NAME
+
+        # A binary self-test should NOT open the interactive menu or write into user data.
+        probe = subprocess.run([str(built), "--help"], capture_output=True, text=True, timeout=90)
+        if probe.returncode or "--where" not in probe.stdout:
+            print("AVVISO: test dell'eseguibile non riuscito. Non considero il pacchetto verificato.")
+            print((probe.stderr or probe.stdout)[-1500:])
+            return 2
+        # Pubblica la cartella/app solo dopo il controllo dell'eseguibile.
+        incoming = destination / (".incompleto_" + dest.name)
+        if incoming.exists() or incoming.is_symlink():
+            raise RuntimeError("Trovata una copia temporanea precedente: " + str(incoming))
+        try:
+            shutil.copytree(staged, incoming)
+            if dest.exists() or dest.is_symlink():
+                raise RuntimeError("La destinazione è stata occupata durante la compilazione")
+            incoming.rename(dest)
+        except BaseException:
+            if incoming.is_dir() and not incoming.is_symlink():
+                shutil.rmtree(incoming)
+            raise
+        print("ESEGUIBILE CREATO E TEST --help SUPERATO:", dest)
+        print("Ricorda: l'app compilata è una copia; dopo un aggiornamento del codice va ricompilata.")
+        return 0
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__)
+    home = Path.home()
+    ap.add_argument("--programma", default=str(home / "Documents" / "Bioacustica" / "Programma"))
+    ap.add_argument("--destinazione", default=str(home / "Documents" / "Bioacustica" / "Applicazioni"))
+    ap.add_argument("--solo-controllo", action="store_true")
+    args = ap.parse_args()
+    try:
+        return build(args)
+    except (RuntimeError, OSError, subprocess.CalledProcessError, subprocess.TimeoutExpired) as exc:
+        print("COMPILAZIONE NON COMPLETATA:", exc)
+        print("Il programma Python e i dati originali non sono stati modificati.")
+        return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

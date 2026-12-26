@@ -1,0 +1,1 @@
+5.6.8 - Consolidamento sperimentale. Somiglianze multicanale a bande assolute fino a 96 kHz o Nyquist, limite 20000 finestre-canale. Non certifica duplicati. Creazione cartella rapporti mancanti; pubblicazione atomica del registro aggiornamento. Firma invariata. Test sintetici, non validazione biologica. Non installare senza backup e collaudo nativo.
