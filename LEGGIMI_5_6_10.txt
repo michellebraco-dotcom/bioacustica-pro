@@ -49,10 +49,20 @@ Novità:
   audit facoltativo con pip-audit e accesso alla rete. Nessuna installazione
   automatica o modifica di dataset. Da binario compilato pip check e audit
   richiedono l’interprete Python esterno (avviare il Programma sorgente).
-- Lock con hash per il solo ambiente collaudato Linux x86_64 Python 3.12;
-  non usarlo su Mac/Windows. I requisiti degli altri ambienti restano
-  separati. AUDIT_DIPENDENZE_5610.json riguarda le 11 dipendenze elencate
-  nel lock, non l'intero ecosistema o eventuali dipendenze opzionali.
+- Dipendenze ufficiali dell'ambiente collaudato: 13, inclusa l'esportazione
+  Word .docx con python-docx 1.2.0 e lxml 6.2.1. Lock con hash separati:
+  Linux x86_64 Python 3.12 (requirements_lock_linux_5610.txt), macOS 14 o
+  successivo Python 3.12 Apple Silicon arm64
+  (requirements_lock_macos_arm64_py312_5610.txt) e macOS 14 o successivo
+  Python 3.12 Intel x86_64
+  (requirements_lock_macos_x86_64_py312_5610.txt). Il minimo macOS 14 deriva
+  dalle wheel ufficiali numpy 2.3.5 e scipy 1.17.0; non esiste un unico lock
+  universal2 per tutte le dipendenze binarie. I lock Mac sono stati generati
+  e verificati per disponibilità e hash delle wheel, ma NON collaudati su un
+  Mac fisico: installarli in un venv nuovo, eseguire pip check e il collaudo
+  completo prima dell'uso. Non usare un lock su piattaforma diversa.
+  AUDIT_DIPENDENZE_5610.json riguarda le 13 dipendenze elencate nei lock,
+  non l'intero ecosistema o eventuali altre dipendenze opzionali.
 - Collaudo locale: dalla cartella estratta (copia separata da Programma),
   python3 collaudo_completo_55.py --out PERCORSO_NUOVO
   Su Windows usare py invece di python3. Ogni test esegue una copia isolata
