@@ -67,6 +67,17 @@ def _eventi_csv_confermati(path, offset, eventi_attesi, limite):
     return eventi
 
 def finestre_audio(path, secondi=1, limite=1000, eventi_csv=None, riprendi=False):
+    if not eventi_csv:
+        return _finestre_audio_impl(path, secondi=secondi, limite=limite,
+                                    eventi_csv=None, riprendi=riprendi)
+    from protezioni_5610 import blocco_esclusivo
+    target=Path(eventi_csv).resolve()
+    lock=target.with_name(target.name+'.lock')
+    with blocco_esclusivo(lock, descrizione=f'CSV finestre audio {target}'):
+        return _finestre_audio_impl(path, secondi=secondi, limite=limite,
+                                    eventi_csv=eventi_csv, riprendi=riprendi)
+
+def _finestre_audio_impl(path, secondi=1, limite=1000, eventi_csv=None, riprendi=False):
     import numpy as np
     import soundfile as sf
     import json
@@ -97,6 +108,11 @@ def finestre_audio(path, secondi=1, limite=1000, eventi_csv=None, riprendi=False
             if n*c>2_000_000 or c>64: raise ValueError('Finestra o numero canali eccessivo')
             expected=(len(f)+n-1)//n
             if target:
+                from protezioni_5610 import verifica_spazio, stima_byte_csv_finestre
+                # Prima di creare o riprendere: stima prudente di tutte le
+                # righe evento possibili, non solo di quelle già viste.
+                verifica_spazio(target, stima_byte_csv_finestre(expected, c),
+                                descrizione='CSV finestre audio')
                 if riprendi:
                     if not state.exists():
                         if target.exists(): raise FileExistsError('CSV finale già presente ma stato assente: provenienza non verificabile, non sovrascrivo né dichiaro completo')
@@ -174,7 +190,11 @@ def finestre_audio(path, secondi=1, limite=1000, eventi_csv=None, riprendi=False
                 tot+=1
                 if stream:
                     committed=(tot,anomalie,stream.tell())
-                    if tot%128==0: progress('in_corso')
+                    if tot%128==0:
+                        progress('in_corso')
+                        from protezioni_5610 import verifica_spazio, stima_byte_csv_finestre
+                        verifica_spazio(target, stima_byte_csv_finestre(max(0,expected-tot), c),
+                                        descrizione='continuazione CSV finestre audio')
         if stream:
             st=Path(path).stat()
             if (st.st_size,st.st_mtime_ns)!=(identity['size'],identity['mtime_ns']): raise ValueError('Audio modificato durante l’analisi')

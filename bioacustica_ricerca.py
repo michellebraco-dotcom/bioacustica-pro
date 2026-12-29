@@ -115,6 +115,24 @@ def _energy_events(x,fs,offset_s=0.0,threshold_db=8.0,min_duration_s=.04,hop_s=.
     return chunks
 
 def stream_detect(path,out_dir,block_s=30.0,overlap_s=.25,threshold_db=8.0,min_duration_s=.04,resume=True,max_blocks=None):
+    # Validazione preliminare identica all'implementazione, per non creare
+    # cartelle o lock se i parametri sono invalidi.
+    _p=Path(path).expanduser().resolve(strict=True)
+    if not np.isfinite([block_s,overlap_s,threshold_db,min_duration_s]).all():
+        raise ValueError('Parametri dello streaming non finiti')
+    if threshold_db<=0 or min_duration_s<=0:
+        raise ValueError('Soglia e durata minima devono essere positive')
+    if not .05<=overlap_s<block_s/3:raise ValueError('Overlap deve essere positivo e inferiore a un terzo del blocco')
+    if not .5<=block_s<=3600:raise ValueError('Blocco deve essere compreso fra 0.5 e 3600 s')
+    from protezioni_5610 import blocco_esclusivo, verifica_spazio, stima_byte_stream
+    dest=Path(out_dir).expanduser().resolve(); dest.mkdir(parents=True,exist_ok=True)
+    info=sf.info(str(_p)); total=int(math.ceil(info.frames/int(round(block_s*int(info.samplerate)))))
+    verifica_spazio(dest, stima_byte_stream(total), descrizione='analisi a blocchi')
+    with blocco_esclusivo(dest/'.stream.lock', descrizione=f'analisi a blocchi {dest}'):
+        return _stream_detect_impl(path,out_dir,block_s=block_s,overlap_s=overlap_s,
+            threshold_db=threshold_db,min_duration_s=min_duration_s,resume=resume,max_blocks=max_blocks)
+
+def _stream_detect_impl(path,out_dir,block_s=30.0,overlap_s=.25,threshold_db=8.0,min_duration_s=.04,resume=True,max_blocks=None):
     """Elabora audio arbitrariamente lungo a blocchi; ripresa robusta con hash e checkpoint.
     Salva eventi parziali di ogni blocco e un unico CSV finale deduplicato.
     """
@@ -158,6 +176,10 @@ def stream_detect(path,out_dir,block_s=30.0,overlap_s=.25,threshold_db=8.0,min_d
     _csv(dest/'eventi_stream.csv',['block','start_s','end_s','peak_db_over_reference'],all_rows)
     done=bool(status.exists() and json.loads(status.read_text())['complete'])
     report=f'ANALISI A BLOCCHI\nFile: {path.name}\nBlocchi elaborati: {sum((dest/f"block_{i:06d}.csv").exists() for i in range(total))}/{total}\nEventi candidati: {len(all_rows)}\nCompletata: {done}\nMetodo euristico, soglie ricalcolate per blocco; nessuna classificazione biologica.\n'
+    if not done:
+        from protezioni_5610 import diagnostica_interruzione
+        report += diagnostica_interruzione('STREAM_RIPRENDIBILE', percorso=dest,
+            stato=f'{sum((dest/f"block_{i:06d}.csv").exists() for i in range(total))} blocchi su {total}')['testo'] + '\n'
     (dest/'rapporto_stream.txt').write_text(report,encoding='utf-8')
     return dict(complete=done,total_blocks=total,events=len(all_rows),output=str(dest))
 

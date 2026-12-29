@@ -87,8 +87,17 @@ def menu():
                     target=root/'Controlli_scientifici'/('controllo_'+datetime.now().strftime('%Y%m%d_%H%M%S_%f')+'.txt')
                     print('Salvato',report(r,target)); print('Rapporto unificato aggiornato:',create(root))
                 else: print('Salvato',report(r,input('Nuovo percorso .txt: ').strip().strip('"')))
-        except KeyboardInterrupt:print('Controllo interrotto. Verificare lo stato del checkpoint o del CSV parziale.')
-        except (OSError,ValueError,RuntimeError,csv.Error,ImportError,sqlite3.Error) as e:print('Controllo non completato:',e)
+        except KeyboardInterrupt:
+            from protezioni_5610 import diagnostica_interruzione
+            print('Controllo interrotto.')
+            print(diagnostica_interruzione('GENERICO',dettaglio='Interruzione da tastiera durante il controllo.')['testo'])
+        except (OSError,ValueError,RuntimeError,csv.Error,ImportError,sqlite3.Error) as e:
+            print('Controllo non completato:',e)
+            from protezioni_5610 import ErroreProtezione, diagnostica_interruzione
+            if isinstance(e,ErroreProtezione):
+                print(e.diagnostica()['testo'])
+            else:
+                print(diagnostica_interruzione('GENERICO',dettaglio=str(e))['testo'])
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('azione',choices=['wav','split','parquet']);p.add_argument('file')

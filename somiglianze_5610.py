@@ -16,6 +16,19 @@ def _catalog(root):
     return files
 
 def candidati_audio(directory,soglia=.96,banda=96000,limite=20000,checkpoint=None,anteprima=1000):
+    # Il blocco va acquisito prima di aprire SQLite: due riprese sullo
+    # stesso checkpoint non devono neppure contendersi il database.
+    if checkpoint is None:
+        return _candidati_audio_impl(directory,soglia=soglia,banda=banda,limite=limite,
+                                     checkpoint=None,anteprima=anteprima)
+    from protezioni_5610 import blocco_esclusivo
+    cp=Path(checkpoint).resolve()
+    with blocco_esclusivo(cp.with_name(cp.name+'.lock'),
+                          descrizione=f'checkpoint somiglianze {cp}'):
+        return _candidati_audio_impl(directory,soglia=soglia,banda=banda,limite=limite,
+                                     checkpoint=checkpoint,anteprima=anteprima)
+
+def _candidati_audio_impl(directory,soglia=.96,banda=96000,limite=20000,checkpoint=None,anteprima=1000):
     import numpy as np
     import soundfile as sf
     if not math.isfinite(soglia) or not 0<soglia<=1 or not math.isfinite(banda) or banda<=10 or not isinstance(limite,int) or limite<1 or not isinstance(anteprima,int) or anteprima<1: raise ValueError('Parametri non validi')
@@ -52,6 +65,16 @@ def candidati_audio(directory,soglia=.96,banda=96000,limite=20000,checkpoint=Non
             with sf.SoundFile(root/name) as f:
                 if f.samplerate*f.channels>4000000: raise ValueError('Finestra troppo grande')
                 coverage.append(dict(file=name,canali=f.channels,banda_hz=min(banda,f.samplerate/2)))
+        from protezioni_5610 import verifica_spazio, stima_byte_sqlite_somiglianze
+        finestre_totali=0; canali_massimi=1
+        for name,*_ in catalog:
+            with sf.SoundFile(root/name) as f:
+                finestre_totali += (len(f)+f.samplerate-1)//f.samplerate
+                canali_massimi=max(canali_massimi,f.channels)
+        verifica_spazio(path, stima_byte_sqlite_somiglianze(
+            finestre_totali, canali_massimi,
+            path.stat().st_size if path.exists() else 0),
+            descrizione='checkpoint SQLite somiglianze')
         while file_no<len(catalog) and processed<limite:
             name=catalog[file_no][0]
             with sf.SoundFile(root/name) as f:
@@ -86,6 +109,13 @@ def candidati_audio(directory,soglia=.96,banda=96000,limite=20000,checkpoint=Non
                             db.execute('INSERT INTO signatures VALUES(?,?,?,?,?)',(file_no,window,ch,key,v.tobytes()))
                         db.execute('UPDATE meta SET window=?,signatures=?,windows=?',(window+1,count+len(vectors),windows+1))
                     count+=len(vectors); windows+=1; window+=1; processed+=1
+                    if windows%128==0:
+                        # Crescita reale del DB inclusa: se le corrispondenze
+                        # crescono molto, la riserva segue la dimensione.
+                        verifica_spazio(path, stima_byte_sqlite_somiglianze(
+                            max(0,finestre_totali-windows), canali_massimi,
+                            path.stat().st_size if path.exists() else 0),
+                            descrizione='continuazione checkpoint SQLite somiglianze')
                 # Segna fine file anche quando il budget coincide esattamente con l'ultimo blocco.
                 if window and window*rate>=len(f):
                     with db: db.execute('UPDATE meta SET file=?,window=0',(file_no+1,))
@@ -112,6 +142,17 @@ def candidati_audio(directory,soglia=.96,banda=96000,limite=20000,checkpoint=Non
             print('Checkpoint conservato per diagnosi o ripresa:',path)
 
 def esporta_candidati(checkpoint,output_csv):
+    from protezioni_5610 import blocco_esclusivo, verifica_spazio
+    cp=Path(checkpoint).resolve(); out=Path(output_csv).resolve()
+    with blocco_esclusivo(cp.with_name(cp.name+'.lock'),
+                          descrizione=f'esportazione somiglianze {cp}'):
+        # Stima prudente dal database: l'export CSV non deve partire se
+        # non c'è spazio per una copia testuale ampia delle corrispondenze.
+        verifica_spazio(out, max(1024*1024, (cp.stat().st_size*4 if cp.exists() else 0)),
+                        descrizione='esportazione CSV somiglianze')
+        return _esporta_candidati_impl(checkpoint,output_csv)
+
+def _esporta_candidati_impl(checkpoint,output_csv):
     """Esporta tutte le coppie, inclusa indicazione esplicita di eventuale parzialità."""
     import csv,os
     p=Path(checkpoint).resolve()
