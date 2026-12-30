@@ -55,11 +55,14 @@ Novità:
   successivo Python 3.12 Apple Silicon arm64
   (requirements_lock_macos_arm64_py312_5610.txt) e macOS 14 o successivo
   Python 3.12 Intel x86_64
-  (requirements_lock_macos_x86_64_py312_5610.txt). Il minimo macOS 14 deriva
-  dalle wheel ufficiali numpy 2.3.5 e scipy 1.17.0; non esiste un unico lock
-  universal2 per tutte le dipendenze binarie. I lock Mac sono stati generati
-  e verificati per disponibilità e hash delle wheel, ma NON collaudati su un
-  Mac fisico: installarli in un venv nuovo, eseguire pip check e il collaudo
+  (requirements_lock_macos_x86_64_py312_5610.txt) e Windows x86_64
+  Python 3.12 (requirements_lock_windows_x86_64_py312_5610.txt). Il minimo
+  macOS 14 deriva dalle wheel ufficiali numpy 2.3.5 e scipy 1.17.0; non
+  esiste un unico lock universal2 per tutte le dipendenze binarie. Il lock
+  Windows non copre Windows ARM64, perché per pyarrow 26.0.1 non esiste una
+  wheel win_arm64. I lock Mac e Windows sono stati generati e verificati per
+  disponibilità e hash delle wheel, ma NON collaudati su un Mac o un Windows
+  fisico: installarli in un venv nuovo, eseguire pip check e il collaudo
   completo prima dell'uso. Non usare un lock su piattaforma diversa.
   AUDIT_DIPENDENZE_5610.json riguarda le 13 dipendenze elencate nei lock,
   non l'intero ecosistema o eventuali altre dipendenze opzionali.
